@@ -1,1 +1,417 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1b">
+<title>DVANATOP — Play More. Have Fun.</title>
+<meta name="description" content="Mainkan berbagai game arcade dan simulator langsung di browser bersama DVANATOP.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#090d1b;
+  --panel:#11182b;
+  --panel2:#151e34;
+  --border:rgba(255,255,255,.07);
+  --text:#f5f7ff;
+  --muted:#8792ac;
+  --purple:#8957ff;
+  --cyan:#31d8ed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;position:fixed;inset:0 auto 0 0;
+  background:#0d1324;border-right:1px solid var(--border);
+  padding:27px 18px;display:flex;flex-direction:column;z-index:10;
+}
+.logo{display:flex;align-items:center;gap:11px;padding:0 9px 36px}
+.logo-icon{
+  width:39px;height:39px;border-radius:12px;
+  display:grid;place-items:center;font-size:21px;font-weight:900;
+  background:linear-gradient(135deg,#925bff,#34d8eb);
+  color:white;box-shadow:0 5px 25px #8957ff44;
+}
+.logo-name{font-size:20px;font-weight:900;letter-spacing:1px}
+.logo-name span{color:#9b73ff}
+.nav-label{
+  color:#68738e;font-size:10px;font-weight:800;
+  letter-spacing:1.7px;padding:0 12px;margin:17px 0 12px;
+}
+.nav-link{
+  display:flex;align-items:center;gap:13px;padding:13px 14px;
+  border-radius:11px;color:#9aa5bd;font-size:13px;font-weight:600;
+  margin-bottom:5px;transition:.2s;
+}
+.nav-link:hover,.nav-link.active{
+  color:white;background:linear-gradient(90deg,#8957ff2b,#8957ff08);
+}
+.nav-link.active{border-left:3px solid var(--purple)}
+.nav-icon{font-size:17px;width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto}
+.sidebar-card{
+  padding:16px;border:1px solid #8957ff44;
+  background:linear-gradient(145deg,#28194d,#11182b);
+  border-radius:14px;
+}
+.sidebar-card strong{font-size:12px}
+.sidebar-card p{font-size:11px;color:#a8b1c7;line-height:1.6;margin:8px 0 13px}
+.sidebar-card button{
+  border:0;border-radius:8px;background:var(--purple);
+  color:white;font-size:11px;font-weight:700;padding:9px 13px;
+}
+.main{margin-left:245px;width:calc(100% - 245px);padding:25px 34px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}
+.mobile-logo{display:none}
+.search{
+  width:min(390px,55%);position:relative;
+}
+.search input{
+  width:100%;padding:13px 16px 13px 43px;
+  color:white;background:#121a2e;border:1px solid var(--border);
+  border-radius:11px;outline:none;font-size:12px;
+}
+.search input:focus{border-color:#8957ff}
+.search-icon{position:absolute;left:15px;top:12px;color:#8490a9}
+.top-actions{display:flex;align-items:center;gap:12px}
+.status{
+  border:1px solid #25c88b44;background:#25c88b12;
+  color:#48dda5;padding:9px 13px;border-radius:30px;
+  font-size:10px;font-weight:700;
+}
+.avatar{
+  width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;background:#222b43;
+  border:1px solid var(--border);font-size:15px;
+}
+.hero{
+  min-height:270px;border-radius:20px;overflow:hidden;
+  position:relative;padding:43px 42px;
+  background:
+  radial-gradient(ellipse at 80% 20%,#8c51ff55,transparent 45%),
+  radial-gradient(ellipse at 95% 100%,#20cde344,transparent 40%),
+  linear-gradient(115deg,#211344,#111b39 65%,#142b46);
+  border:1px solid #9d7aff30;
+  display:flex;align-items:center;
+}
+.hero:after{
+  content:"";position:absolute;width:280px;height:280px;
+  right:8%;top:-20px;border-radius:50%;
+  border:1px solid #ffffff18;
+  box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;
+}
+.hero-content{position:relative;z-index:2;max-width:520px}
+.eyebrow{
+  color:#b99aff;font-size:10px;font-weight:800;
+  letter-spacing:2px;margin-bottom:15px;
+}
+.hero h1{font-size:clamp(29px,4vw,45px);line-height:1.12;font-weight:900;letter-spacing:-1.8px}
+.hero h1 span{
+  background:linear-gradient(90deg,#a77aff,#42d9ee);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{font-size:12px;line-height:1.8;color:#bdc5d9;margin:14px 0 23px;max-width:390px}
+.primary-btn{
+  border:0;border-radius:9px;padding:13px 20px;
+  background:linear-gradient(100deg,#8957ff,#6552df);
+  color:white;font-size:11px;font-weight:800;
+  box-shadow:0 8px 25px #8957ff44;
+}
+.hero-art{
+  position:absolute;right:10%;top:50%;transform:translateY(-50%);
+  z-index:1;font-size:105px;filter:drop-shadow(0 15px 30px #0008);
+}
+.section{margin-top:34px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.section-head h2{font-size:17px;font-weight:800}
+.section-head p{color:var(--muted);font-size:10px;margin-top:5px}
+.view-all{color:#a98aff;font-size:11px;font-weight:700}
+.categories{display:flex;gap:9px;flex-wrap:wrap}
+.category{
+  padding:10px 16px;border:1px solid var(--border);
+  background:#11182b;color:#9da8bf;border-radius:30px;
+  font-size:11px;font-weight:700;transition:.2s;
+}
+.category:hover,.category.active{
+  background:#8957ff25;border-color:#8957ff88;color:white;
+}
+.games{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;
+}
+.game-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;overflow:hidden;transition:.22s;
+  cursor:pointer;min-width:0;
+}
+.game-card:hover{transform:translateY(-5px);border-color:#8957ff88;box-shadow:0 12px 30px #0004}
+.game-cover{
+  height:145px;position:relative;display:grid;place-items:center;
+  overflow:hidden;font-size:57px;
+}
+.cover-purple{background:radial-gradient(circle at 70% 30%,#8755ff88,transparent 50%),linear-gradient(135deg,#241348,#151d3c)}
+.cover-blue{background:radial-gradient(circle at 70% 30%,#20d8ed77,transparent 50%),linear-gradient(135deg,#102e4a,#151b39)}
+.cover-orange{background:radial-gradient(circle at 70% 30%,#ff9d4377,transparent 50%),linear-gradient(135deg,#48251c,#1b1d34)}
+.cover-green{background:radial-gradient(circle at 70% 30%,#44d99477,transparent 50%),linear-gradient(135deg,#123b36,#151d34)}
+.cover-pink{background:radial-gradient(circle at 70% 30%,#f56ba977,transparent 50%),linear-gradient(135deg,#432044,#171c37)}
+.cover-cyan{background:radial-gradient(circle at 70% 30%,#31d8ed77,transparent 50%),linear-gradient(135deg,#12354a,#171c37)}
+.game-cover .cover-tag{
+  position:absolute;left:12px;top:12px;padding:6px 9px;
+  background:#080d1bc9;border:1px solid #ffffff18;
+  border-radius:6px;font-size:9px;font-weight:800;
+}
+.game-info{padding:14px}
+.game-info h3{font-size:13px;font-weight:800;margin-bottom:7px}
+.game-meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px}
+.play-label{color:#a98aff;font-weight:800}
+.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.featured-card{
+  min-height:155px;border-radius:15px;overflow:hidden;
+  display:flex;align-items:center;padding:22px;gap:20px;
+  border:1px solid var(--border);background:linear-gradient(120deg,#211544,#151b35);
+  cursor:pointer;transition:.2s;
+}
+.featured-card:hover{border-color:#8957ff88;transform:translateY(-3px)}
+.featured-art{font-size:64px}
+.featured-copy{min-width:0}
+.featured-copy small{color:#a98aff;font-size:9px;font-weight:800;letter-spacing:1px}
+.featured-copy h3{font-size:16px;margin:7px 0}
+.featured-copy p{font-size:10px;color:#a6b0c6;line-height:1.6}
+.featured-copy button{
+  margin-top:12px;border:0;border-radius:7px;
+  padding:8px 13px;background:#8957ff;color:white;
+  font-size:10px;font-weight:800;
+}
+.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);font-size:12px}
+.footer{
+  border-top:1px solid var(--border);margin-top:50px;padding-top:22px;
+  display:flex;justify-content:space-between;gap:15px;
+  color:#66728c;font-size:10px;
+}
+@media(max-width:1050px){
+  .games{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-art{right:5%;font-size:85px}
+}
+@media(max-width:700px){
+  .sidebar{display:none}
+  .main{margin:0;width:100%;padding:17px 15px 45px}
+  .topbar{margin-bottom:19px}
+  .mobile-logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900}
+  .mobile-logo .logo-icon{width:32px;height:32px;font-size:17px}
+  .search{width:100%;max-width:190px}
+  .search input{padding:11px 10px 11px 34px;font-size:10px}
+  .search-icon{left:11px;top:10px}
+  .status{display:none}
+  .hero{min-height:245px;padding:28px 23px}
+  .hero h1{font-size:31px}
+  .hero p{font-size:11px;max-width:260px}
+  .hero-art{right:-5px;top:65%;font-size:66px;opacity:.55}
+  .hero:after{right:-80px}
+  .section{margin-top:27px}
+  .section-head h2{font-size:15px}
+  .games{gap:11px}
+  .game-cover{height:115px;font-size:44px}
+  .game-info{padding:11px}
+  .game-info h3{font-size:11px}
+  .game-meta{font-size:9px}
+  .featured-grid{grid-template-columns:1fr;gap:11px}
+  .featured-card{min-height:130px;padding:16px}
+  .featured-art{font-size:53px}
+  .footer{flex-direction:column}
+}
+@media(max-width:380px){
+  .games{grid-template-columns:1fr}
+  .game-cover{height:155px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">D</div>
+    <div class="logo-name">DVANA<span>TOP</span></div>
+  </div>
+
+  <div class="nav-label">MENU UTAMA</div>
+  <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span> Home</a>
+  <a class="nav-link" href="#featured"><span class="nav-icon">✦</span> Featured Games</a>
+  <a class="nav-link" href="#popular"><span class="nav-icon">▦</span> Popular Games</a>
+
+  <div class="nav-label">LAINNYA</div>
+  <a class="nav-link" href="#categories"><span class="nav-icon">◈</span> Categories</a>
+  <a class="nav-link" href="#about"><span class="nav-icon">ⓘ</span> About Us</a>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-card">
+      <strong>READY TO PLAY?</strong>
+      <p>Temukan game favoritmu dan mulai petualangan sekarang.</p>
+      <button onclick="document.querySelector('#popular').scrollIntoView({behavior:'smooth'})">Explore Games →</button>
+    </div>
+  </div>
+</aside>
+
+<main class="main" id="home">
+  <header class="topbar">
+    <div class="mobile-logo">
+      <div class="logo-icon">D</div>
+      DVANA<span style="color:#9b73ff">TOP</span>
+    </div>
+    <div class="search">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="Search your favorite games...">
+    </div>
+    <div class="top-actions">
+      <div class="status">● ALL SYSTEMS ONLINE</div>
+      <div class="avatar">G</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">WELCOME TO DVANATOP</div>
+      <h1>PLAY MORE.<br><span>HAVE FUN.</span></h1>
+      <p>One platform, endless entertainment. Jelajahi berbagai game seru dan mainkan langsung dari browser kamu.</p>
+      <button class="primary-btn" onclick="document.querySelector('#popular').scrollIntoView({behavior:'smooth'})">EXPLORE GAMES &nbsp; →</button>
+    </div>
+    <div class="hero-art">🎮</div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="section-head">
+      <div><h2>Explore Categories</h2><p>Find your perfect game</p></div>
+    </div>
+    <div class="categories">
+      <button class="category active" data-category="All">All Games</button>
+      <button class="category" data-category="Simulator">Simulator</button>
+      <button class="category" data-category="Arcade">Arcade</button>
+      <button class="category" data-category="Racing">Racing</button>
+      <button class="category" data-category="Puzzle">Puzzle</button>
+      <button class="category" data-category="Casual">Casual</button>
+    </div>
+  </section>
+
+  <section class="section" id="featured">
+    <div class="section-head">
+      <div><h2>✦ Featured Games</h2><p>Our handpicked games for you</p></div>
+      <a href="#popular" class="view-all">View all →</a>
+    </div>
+    <div class="featured-grid">
+      <div class="featured-card" onclick="openGame('supermarket.html')">
+        <div class="featured-art">🛒</div>
+        <div class="featured-copy">
+          <small>FEATURED · SIMULATOR</small>
+          <h3>Supermarket Simulator</h3>
+          <p>Build your store, manage stock, and grow your business.</p>
+          <button>PLAY NOW →</button>
+        </div>
+      </div>
+      <div class="featured-card" onclick="showComingSoon()">
+        <div class="featured-art">🏎️</div>
+        <div class="featured-copy">
+          <small>FEATURED · RACING</small>
+          <h3>Neon Racing</h3>
+          <p>Feel the speed in a neon-powered racing experience.</p>
+          <button>COMING SOON</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="popular">
+    <div class="section-head">
+      <div><h2>Popular Games</h2><p>Discover games worth playing</p></div>
+      <span class="view-all">MORE GAMES COMING SOON</span>
+    </div>
+
+    <div class="games" id="gameGrid">
+      <article class="game-card" data-category="Simulator" data-name="Supermarket Simulator" onclick="openGame('supermarket.html')">
+        <div class="game-cover cover-purple"><span class="cover-tag">SIMULATOR</span>🛒</div>
+        <div class="game-info"><h3>Supermarket Simulator</h3><div class="game-meta"><span>Store Management</span><span class="play-label">PLAY →</span></div></div>
+      </article>
+
+      <article class="game-card" data-category="Racing" data-name="Neon Racing" onclick="showComingSoon()">
+        <div class="game-cover cover-blue"><span class="cover-tag">RACING</span>🏎️</div>
+        <div class="game-info"><h3>Neon Racing</h3><div class="game-meta"><span>Speed & Drift</span><span class="play-label">SOON</span></div></div>
+      </article>
+
+      <article class="game-card" data-category="Arcade" data-name="Space Shooter" onclick="showComingSoon()">
+        <div class="game-cover cover-cyan"><span class="cover-tag">ARCADE</span>🚀</div>
+        <div class="game-info"><h3>Space Shooter</h3><div class="game-meta"><span>Action Arcade</span><span class="play-label">SOON</span></div></div>
+      </article>
+
+      <article class="game-card" data-category="Puzzle" data-name="Brain Puzzle" onclick="showComingSoon()">
+        <div class="game-cover cover-pink"><span class="cover-tag">PUZZLE</span>🧩</div>
+        <div class="game-info"><h3>Brain Puzzle</h3><div class="game-meta"><span>Brain Challenge</span><span class="play-label">SOON</span></div></div>
+      </article>
+
+      <article class="game-card" data-category="Casual" data-name="Lucky Blocks" onclick="showComingSoon()">
+        <div class="game-cover cover-orange"><span class="cover-tag">CASUAL</span>🎲</div>
+        <div class="game-info"><h3>Lucky Blocks</h3><div class="game-meta"><span>Casual Fun</span><span class="play-label">SOON</span></div></div>
+      </article>
+
+      <article class="game-card" data-category="Arcade" data-name="Pixel Adventure" onclick="showComingSoon()">
+        <div class="game-cover cover-green"><span class="cover-tag">ARCADE</span>👾</div>
+        <div class="game-info"><h3>Pixel Adventure</h3><div class="game-meta"><span>Retro Adventure</span><span class="play-label">SOON</span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer" id="about">
+    <span>© 2026 DVANATOP. All rights reserved.</span>
+    <span>PLAY MORE. HAVE FUN.</span>
+  </footer>
+</main>
+</div>
+
+<script>
+const categoryButtons = document.querySelectorAll('.category');
+const gameCards = document.querySelectorAll('.game-card');
+const searchInput = document.getElementById('searchInput');
+
+let selectedCategory = 'All';
+
+function filterGames(){
+  const search = searchInput.value.toLowerCase().trim();
+  gameCards.forEach(card => {
+    const category = card.dataset.category;
+    const name = card.dataset.name.toLowerCase();
+    const categoryMatch = selectedCategory === 'All' || category === selectedCategory;
+    const searchMatch = name.includes(search);
+    card.style.display = categoryMatch && searchMatch ? '' : 'none';
+  });
+}
+
+categoryButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    categoryButtons.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    selectedCategory = button.dataset.category;
+    filterGames();
+  });
+});
+
+searchInput.addEventListener('input', filterGames);
+
+function openGame(file){
+  window.location.href = file;
+}
+
+function showComingSoon(){
+  alert('Game ini sedang dalam tahap pengembangan. Tunggu update berikutnya di DVANATOP!');
+}
+</script>
+</body>
+</html>
+
