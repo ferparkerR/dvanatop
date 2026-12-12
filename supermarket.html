@@ -3,322 +3,277 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d1c">
-<title>Supermarket Simulator | DVANATOP</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DVANATOP — Supermarket Simulator</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d1c;color:#f4f6ff;font-family:Inter,system-ui,-apple-system,sans-serif}
-button{font:inherit;cursor:pointer;border:0}
-.app{max-width:1050px;margin:auto;padding:18px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.logo{font-weight:900;letter-spacing:1px;font-size:20px}
-.logo span{color:#8b75ff}
-.tag{font-size:11px;color:#9ba8c8;background:#171d35;padding:7px 11px;border-radius:20px}
-.hero{padding:24px;border-radius:20px;background:linear-gradient(120deg,#20204b,#102b48);border:1px solid #303a69}
-.eyebrow{font-size:11px;color:#7fe9ff;letter-spacing:2px;font-weight:800}
-h1{font-size:clamp(25px,6vw,38px);margin:9px 0}
-.hero p{color:#b8c3df;font-size:13px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-.stat{background:#141a2d;border:1px solid #252e4a;padding:14px;border-radius:14px;min-width:0}
-.stat small{display:block;color:#8995b5;font-size:11px;margin-bottom:7px}
-.stat strong{font-size:clamp(15px,3.5vw,21px);white-space:nowrap}
-.green{color:#62e6ad}.cyan{color:#6ee7ff}.purple{color:#a994ff}
-.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
-.panel{background:#12182a;border:1px solid #252e49;border-radius:17px;padding:17px}
-.panel h2{font-size:16px;margin:0 0 15px}
-.shop{background:linear-gradient(145deg,#1a2440,#131b30);border-radius:14px;padding:17px;min-height:215px}
-.shophead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.openlabel{font-size:11px;padding:6px 9px;border-radius:20px;background:#25364a;color:#91a5c5}
-.shelves{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.shelf{background:#0d1426;border:1px solid #303b5c;border-radius:11px;padding:12px 7px;text-align:center}
-.product-icon{font-size:27px;margin-bottom:5px}
-.shelf b{font-size:12px;display:block}
-.shelf small{font-size:10px;color:#a2b0d0}
-.stockbar{height:5px;background:#28324c;border-radius:9px;margin-top:9px;overflow:hidden}
-.stockfill{height:100%;background:linear-gradient(90deg,#8a72ff,#50d9ef);border-radius:9px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
-.action{padding:12px;border-radius:10px;background:#202943;color:#e8edff;font-size:12px;font-weight:750;border:1px solid #35415f}
-.action.primary{background:linear-gradient(100deg,#7659ed,#397fda);border:0;color:white}
-.action:disabled{opacity:.35;cursor:not-allowed}
-.action.full{grid-column:1/-1}
-.queue{display:flex;flex-direction:column;gap:9px}
-.customer{background:#1a2239;border:1px solid #2a3554;padding:12px;border-radius:11px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.customer small{display:block;color:#9ba9c9;margin-top:4px}
-.empty{color:#8491b2;font-size:12px;text-align:center;padding:25px 8px}
-.notice{font-size:12px;color:#aab6d3;line-height:1.6;margin-top:13px}
-.log{margin-top:14px;background:#0c1221;border-radius:11px;padding:12px;min-height:65px;font-size:11px;color:#aab8d8;line-height:1.7}
-.section{margin-top:14px}
-.upgrade{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #29314a}
-.upgrade:last-child{border:0}
-.upgrade b{font-size:12px}
-.upgrade small{display:block;color:#8f9cbb;margin-top:4px;font-size:10px}
-.buy{background:#313064;color:white;padding:9px 12px;border-radius:9px;font-size:11px;font-weight:800;white-space:nowrap}
-.buy:disabled{opacity:.35}
-.footer{text-align:center;color:#697796;font-size:10px;padding:22px 0}
-@media(max-width:650px){
- .app{padding:13px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .layout{grid-template-columns:1fr}
- .hero{padding:20px}
- .panel{padding:14px}
-}
+body{margin:0;background:#080d1b;color:#f4f6ff;font-family:Arial,sans-serif;overflow:hidden}
+header{height:66px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;background:#10172a;border-bottom:1px solid #27314d}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:#9274ff}
+.stats{display:flex;gap:8px;font-size:12px}
+.stat{background:#1c2740;border:1px solid #34405e;border-radius:10px;padding:8px 10px}
+.stat b{display:block;color:#78e6bd;font-size:14px;margin-top:3px}
+main{height:calc(100dvh - 66px);display:flex;flex-direction:column;padding:10px;gap:8px}
+.topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#aab5d1;padding:2px 4px}
+#status{color:#8de8c4;font-weight:bold}
+.gamebox{position:relative;flex:1;min-height:250px;background:#121b30;border:1px solid #303c5c;border-radius:16px;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+.hint{position:absolute;top:10px;left:10px;background:#0b1224cc;padding:8px 11px;border-radius:9px;font-size:11px;color:#dce5ff;pointer-events:none}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 2px 12px}
+.dpad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:42px 42px;gap:5px}
+.ctrl{border:1px solid #414e73;background:#202b47;color:white;border-radius:12px;font-size:20px;font-weight:bold;touch-action:none}
+.ctrl:active,.action:active{background:#6552d9}
+.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
+.action{border:0;border-radius:14px;background:linear-gradient(120deg,#7957ed,#438bd8);color:white;font-weight:900;padding:17px 22px;font-size:13px;min-width:145px;min-height:58px;touch-action:manipulation}
+.bottom{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#94a2c1;padding:0 4px 4px}
+@media(min-width:800px){main{max-width:1100px;margin:auto;width:100%}.controls{padding-left:40px;padding-right:40px}.dpad{transform:scale(1.1)}}
 </style>
 </head>
 <body>
-<div class="app">
- <header class="top">
-  <div class="logo">DVANA<span>TOP</span></div>
-  <div class="tag">ARCADE SIMULATOR</div>
- </header>
-
- <section class="hero">
-  <div class="eyebrow">MANAGEMENT GAME / 001</div>
-  <h1>Supermarket Simulator</h1>
-  <p>Bangun supermarket impianmu. Kelola stok, layani pelanggan, dan jadilah pemilik toko terbesar!</p>
- </section>
-
- <section class="stats">
-  <div class="stat"><small>UANG TOKO</small><strong class="green" id="money">Rp 500.000</strong></div>
-  <div class="stat"><small>PENDAPATAN HARI INI</small><strong class="cyan" id="income">Rp 0</strong></div>
-  <div class="stat"><small>PELANGGAN DILAYANI</small><strong id="served">0</strong></div>
-  <div class="stat"><small>HARI KE</small><strong class="purple" id="day">1</strong></div>
- </section>
-
- <div class="layout">
-  <main>
-   <section class="panel">
-    <h2>Area Supermarket</h2>
-    <div class="shop">
-     <div class="shophead">
-      <b id="shopName">DVANA MART</b>
-      <span class="openlabel" id="shopStatus">TOKO TUTUP</span>
-     </div>
-     <div class="shelves" id="shelves"></div>
-    </div>
-    <div class="actions">
-     <button class="action primary" id="openBtn" onclick="toggleShop()">BUKA TOKO</button>
-     <button class="action" onclick="restock()">ISI ULANG STOK</button>
-     <button class="action full primary" onclick="serveCustomer()">PROSES KASIR</button>
-    </div>
-    <div class="notice" id="hint">Buka tokomu untuk mulai menerima pelanggan.</div>
-   </section>
-
-   <section class="panel section">
-    <h2>Antrean Pelanggan <span id="queueCount" class="cyan">0</span></h2>
-    <div class="queue" id="queue">
-     <div class="empty">Belum ada pelanggan.</div>
-    </div>
-    <div class="log" id="log">Sistem siap. Selamat datang, pemilik DVANA MART.</div>
-   </section>
-  </main>
-
-  <aside>
-   <section class="panel">
-    <h2>Upgrade Toko</h2>
-    <div class="upgrade">
-     <div><b>Rak Tambahan</b><small>Tambah kapasitas stok +10</small></div>
-     <button class="buy" onclick="upgrade('rack')">Rp 100K</button>
-    </div>
-    <div class="upgrade">
-     <div><b>Promosi Toko</b><small>Pelanggan datang lebih sering</small></div>
-     <button class="buy" onclick="upgrade('promo')">Rp 150K</button>
-    </div>
-    <div class="upgrade">
-     <div><b>Kasir Profesional</b><small>Bonus keuntungan setiap transaksi</small></div>
-     <button class="buy" onclick="upgrade('cashier')">Rp 200K</button>
-    </div>
-   </section>
-
-   <section class="panel section">
-    <h2>Target Pemilik</h2>
-    <div class="notice">
-     <p>Layani 10 pelanggan pertama.</p>
-     <div class="stockbar"><div class="stockfill" id="progress" style="width:0%"></div></div>
-     <p id="targetText">0 / 10 pelanggan</p>
-     <p>Target saldo: Rp 1.000.000</p>
-    </div>
-   </section>
-
-   <section class="panel section">
-    <h2>Informasi Bisnis</h2>
-    <div class="notice">
-     <p>Harga jual barang: Rp 8.000 – Rp 25.000</p>
-     <p>Biaya restock: Rp 50.000 per produk</p>
-     <p>Layani pelanggan melalui tombol kasir.</p>
-     <p>Progres tersimpan otomatis di browser ini.</p>
-    </div>
-   </section>
-  </aside>
+<header>
+ <div class="logo">DVANA<span>TOP</span></div>
+ <div class="stats">
+  <div class="stat">UANG<b id="money">Rp500.000</b></div>
+  <div class="stat">PELANGGAN<b id="served">0</b></div>
  </div>
- <div class="footer">DVANATOP ARCADE • SUPERMARKET SIMULATOR</div>
-</div>
-
+</header>
+<main>
+ <div class="topline"><span>SUPERMARKET SIMULATOR · DAY 1</span><span id="status">TOKO BUKA</span></div>
+ <div class="gamebox">
+  <canvas id="game"></canvas>
+  <div class="hint" id="hint">Jelajahi toko dan dekati rak.</div>
+ </div>
+ <div class="controls">
+  <div class="dpad">
+   <button class="ctrl up" data-dir="up">▲</button>
+   <button class="ctrl left" data-dir="left">◀</button>
+   <button class="ctrl down" data-dir="down">▼</button>
+   <button class="ctrl right" data-dir="right">▶</button>
+  </div>
+  <button class="action" id="act">INTERAKSI</button>
+ </div>
+ <div class="bottom"><span>Gerakkan karakter dengan tombol arah</span><span id="objective">Target: layani pelanggan</span></div>
+</main>
 <script>
-const initial={
- money:500000,income:0,served:0,day:1,open:false,
- stocks:[10,10,10],queue:[],rack:0,promo:0,cashier:0
-};
-
-let game;
-try{
- const saved=JSON.parse(localStorage.getItem("dvanatop_market"));
- game=saved?{...initial,...saved}: {...initial};
-}catch(e){game={...initial};}
-
-const products=[
- {name:"Roti",icon:"▰",price:8000},
- {name:"Susu",icon:"◒",price:12000},
- {name:"Minuman",icon:"◉",price:10000}
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const moneyEl=document.getElementById("money");
+const servedEl=document.getElementById("served");
+const hint=document.getElementById("hint");
+const TILE_W=64,TILE_H=32;
+let W=0,H=0,scale=1,originX=0,originY=0;
+let money=500000,served=0,cartons=3;
+const player={x:2,y:6};
+const keys={};
+const shelves=[
+ {x:4,y:3,name:"ROTI",stock:5,max:10,color:"#d99b59"},
+ {x:6,y:3,name:"SUSU",stock:7,max:10,color:"#8bd8e9"},
+ {x:8,y:3,name:"MINUMAN",stock:4,max:10,color:"#9b82ef"}
 ];
+const cashier={x:9,y:6};
+let customers=[];
+let lastSpawn=0;
+let lastTime=0;
+let message="Jelajahi toko dan dekati rak.";
+let messageUntil=0;
 
-const money=n=>"Rp "+Math.floor(n).toLocaleString("id-ID");
-
-function save(){
- localStorage.setItem("dvanatop_market",JSON.stringify(game));
+function resize(){
+ const r=canvas.getBoundingClientRect();
+ const d=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.floor(r.width*d);
+ canvas.height=Math.floor(r.height*d);
+ ctx.setTransform(d,0,0,d,0,0);
+ W=r.width;H=r.height;scale=Math.min(W/760,H/440,1.25);
+ originX=W/2;originY=H*.24;
 }
+new ResizeObserver(resize).observe(canvas);
+resize();
 
-function log(msg){
- document.getElementById("log").textContent=msg;
+function iso(x,y,z=0){
+ return {x:originX+(x-y)*TILE_W*scale/2,
+ y:originY+(x+y)*TILE_H*scale/2-z*scale};
 }
-
-function render(){
- document.getElementById("money").textContent=money(game.money);
- document.getElementById("income").textContent=money(game.income);
- document.getElementById("served").textContent=game.served;
- document.getElementById("day").textContent=game.day;
-
- document.getElementById("shopStatus").textContent=game.open?"TOKO BUKA":"TOKO TUTUP";
- document.getElementById("shopStatus").style.color=game.open?"#62e6ad":"#91a5c5";
- document.getElementById("openBtn").textContent=game.open?"TUTUP TOKO":"BUKA TOKO";
-
- document.getElementById("queueCount").textContent=game.queue.length;
- document.getElementById("progress").style.width=Math.min(100,game.served*10)+"%";
- document.getElementById("targetText").textContent=Math.min(10,game.served)+" / 10 pelanggan";
-
- document.getElementById("shelves").innerHTML=products.map((p,i)=>{
- const cap=10+game.rack*10;
- return `<div class="shelf">
- <div class="product-icon">${p.icon}</div>
- <b>${p.name}</b>
- <small>${game.stocks[i]} / ${cap} stok</small>
- <div class="stockbar"><div class="stockfill" style="width:${Math.min(100,game.stocks[i]/cap*100)}%"></div></div>
- </div>`;
- }).join("");
-
- document.getElementById("queue").innerHTML=game.queue.length?
- game.queue.slice(0,5).map((c,i)=>`<div class="customer"><div><b>${c.name}</b><small>Ingin berbelanja</small></div><span class="cyan">#${i+1}</span></div>`).join("")
- :'<div class="empty">Belum ada pelanggan. Buka toko untuk menarik pengunjung.</div>';
-
- document.querySelectorAll(".buy")[0].disabled=game.money<100000;
- document.querySelectorAll(".buy")[1].disabled=game.money<150000;
- document.querySelectorAll(".buy")[2].disabled=game.money<200000;
-
- save();
+function polygon(points,fill,stroke){
+ ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+ ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+ if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}
 }
-
-function toggleShop(){
- game.open=!game.open;
- log(game.open?"DVANA MART dibuka! Pelanggan mulai berdatangan.":"Toko ditutup. Terima kasih sudah bekerja hari ini.");
- document.getElementById("hint").textContent=game.open?"Layani pelanggan yang datang menggunakan tombol PROSES KASIR.":"Toko sedang tutup. Buka kembali jika siap bekerja.";
- render();
+function tile(x,y,color){
+ const p=iso(x,y);
+ const w=TILE_W*scale/2,h=TILE_H*scale/2;
+ polygon([{x:p.x,y:p.y},{x:p.x+w,y:p.y+h},{x:p.x,y:p.y+2*h},{x:p.x-w,y:p.y+h}],color,"#34415a");
 }
-
-let customerNames=["Andi","Budi","Siti","Rina","Dika","Nadia","Rafi","Maya","Fajar","Alya"];
-
-function spawnCustomer(){
- if(!game.open)return;
- if(game.queue.length>=8)return;
-
- game.queue.push({name:customerNames[Math.floor(Math.random()*customerNames.length)]});
- render();
+function box(x,y,w,h,height,color,label){
+ const p=iso(x,y);
+ const sx=TILE_W*scale/2,sy=TILE_H*scale/2;
+ const z=height*scale;
+ // top
+ polygon([{x:p.x,y:p.y-z},{x:p.x+sx*w,y:p.y+sy*w-z},{x:p.x+sx*(w-h),y:p.y+sy*(w+h)-z},{x:p.x-sx*h,y:p.y+sy*h-z}],color);
+ // left face
+ polygon([{x:p.x-sx*h,y:p.y+sy*h-z},{x:p.x+sx*(w-h),y:p.y+sy*(w+h)-z},{x:p.x+sx*(w-h),y:p.y+sy*(w+h)},{x:p.x-sx*h,y:p.y+sy*h}], "#273653");
+ // right face
+ polygon([{x:p.x+sx*w,y:p.y+sy*w-z},{x:p.x+sx*(w-h),y:p.y+sy*(w+h)-z},{x:p.x+sx*(w-h),y:p.y+sy*(w+h)},{x:p.x+sx*w,y:p.y+sy*w}], "#1c2942");
+ if(label){
+  ctx.fillStyle="#fff";ctx.font=`bold ${Math.max(8,10*scale)}px Arial`;
+  ctx.textAlign="center";ctx.fillText(label,p.x+sx*(w-h)/2,p.y+sy*(w+h)/2-z+12*scale);
+ }
 }
-
-function serveCustomer(){
- if(!game.open){
-  log("Buka toko terlebih dahulu!");
+function person(x,y,color,isPlayer=false){
+ const p=iso(x,y);
+ const s=scale;
+ // shadow
+ ctx.fillStyle="#080d1b88";ctx.beginPath();ctx.ellipse(p.x,p.y+2*s,12*s,6*s,0,0,Math.PI*2);ctx.fill();
+ // legs
+ ctx.fillStyle="#263653";ctx.fillRect(p.x-6*s,p.y-17*s,5*s,15*s);ctx.fillRect(p.x+1*s,p.y-17*s,5*s,15*s);
+ // body
+ ctx.fillStyle=color;ctx.fillRect(p.x-9*s,p.y-36*s,18*s,21*s);
+ // head
+ ctx.fillStyle="#e8b996";ctx.beginPath();ctx.arc(p.x,p.y-43*s,8*s,0,Math.PI*2);ctx.fill();
+ if(isPlayer){ctx.fillStyle="#fff";ctx.font=`bold ${10*s}px Arial`;ctx.textAlign="center";ctx.fillText("YOU",p.x,p.y-57*s)}
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ // background
+ const grad=ctx.createLinearGradient(0,0,0,H);
+ grad.addColorStop(0,"#17233c");grad.addColorStop(1,"#10182b");
+ ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ // floor
+ for(let sum=0;sum<20;sum++){
+  for(let x=0;x<10;x++){
+   let y=sum-x;if(y>=0&&y<9)tile(x,y,(x+y)%2?"#293853":"#25334d");
+  }
+ }
+ // walls
+ for(let x=0;x<10;x++){
+  box(x,0,1,0.18,45,"#566782");
+  box(x,8.8,1,.18,45,"#465775");
+ }
+ for(let y=1;y<9;y++){
+  box(0,y,.18,1,45,"#465775");
+  box(9.8,y,.18,1,45,"#465775");
+ }
+ // shelves and checkout
+ shelves.forEach(s=>{
+  box(s.x,s.y,.85,.5,55,"#455d7c",s.name);
+  const p=iso(s.x+.4,s.y+.25);
+  ctx.fillStyle=s.color;
+  for(let i=0;i<s.stock;i++){
+   const col=i%5,row=Math.floor(i/5);
+   ctx.fillRect(p.x-17*scale+col*7*scale,p.y-48*scale+row*9*scale,5*scale,7*scale);
+  }
+  ctx.fillStyle="#dce7ff";ctx.font=`${9*scale}px Arial`;ctx.textAlign="center";
+  ctx.fillText(s.stock+"/10",p.x,p.y+13*scale);
+ });
+ box(cashier.x,cashier.y,.9,.55,32,"#536e91","KASIR");
+ // draw moving people sorted by depth
+ const actors=[...customers.map(c=>({...c,type:"customer"})),{...player,type:"player"}].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+ actors.forEach(a=>person(a.x,a.y,a.type==="player"?"#8e70ff":"#e39b69",a.type==="player"));
+ // target marker
+ const near=nearestTarget();
+ if(near){
+  const p=iso(near.x,near.y);
+  ctx.strokeStyle="#8cebd0";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(p.x,p.y,20*scale,0,Math.PI*2);ctx.stroke();
+ }
+}
+function nearestTarget(){
+ let best=null,dist=99;
+ for(const s of shelves){
+  const d=Math.hypot(player.x-(s.x+.4),player.y-(s.y+.25));
+  if(d<dist){dist=d;best={...s,type:"shelf",x:s.x+.4,y:s.y+.25,d}}
+ }
+ const cd=Math.hypot(player.x-(cashier.x+.3),player.y-(cashier.y+.3));
+ if(cd<dist){best={type:"cashier",x:cashier.x+.3,y:cashier.y+.3,d:cd};dist=cd}
+ return dist<1.5?best:null;
+}
+function move(dx,dy){
+ let nx=player.x+dx*.075,ny=player.y+dy*.075;
+ nx=Math.max(.7,Math.min(9.1,nx));ny=Math.max(.7,Math.min(8.1,ny));
+ // simple shelf collision
+ let blocked=shelves.some(s=>nx>s.x-.1&&nx<s.x+1&&ny>s.y-.1&&ny<s.y+.8);
+ if(!blocked){player.x=nx;player.y=ny}
+}
+function interact(){
+ const target=nearestTarget();
+ if(!target){say("Dekati rak atau kasir untuk berinteraksi.");return}
+ if(target.type==="shelf"){
+  const s=shelves.find(a=>a.name===target.name);
+  if(s.stock>=s.max){say("Stok rak ini masih penuh.");return}
+  if(cartons<=0){say("Kardus kosong! Isi ulang stok dulu.");return}
+  const amount=Math.min(5,s.max-s.stock);
+  s.stock+=amount;cartons--;
+  say("Berhasil mengisi "+s.name+" +"+amount+" produk!");
   return;
  }
-
- if(!game.queue.length){
-  log("Belum ada pelanggan. Tunggu pelanggan datang.");
-  return;
- }
-
- let customer=game.queue.shift();
- let available=game.stocks.map((v,i)=>v>0?i:-1).filter(i=>i>=0);
-
- if(!available.length){
-  log("Stok habis! Isi ulang rak sebelum melayani pelanggan.");
-  game.queue.unshift(customer);
-  render();
-  return;
- }
-
- let index=available[Math.floor(Math.random()*available.length)];
- let price=products[index].price;
- let bonus=game.cashier*2000;
- let total=price+bonus;
-
- game.stocks[index]--;
- game.money+=total;
- game.income+=total;
- game.served++;
-
- log(customer.name+" membeli "+products[index].name+". Kamu mendapat "+money(total)+".");
-
- if(game.served%10===0){
-  game.day++;
-  log("Target tercapai! Kamu naik ke hari ke-"+game.day+".");
- }
-
- render();
+ const customer=customers.find(c=>c.state==="waiting");
+ if(!customer){say("Belum ada pelanggan yang siap dilayani.");return}
+ customers=customers.filter(c=>c!==customer);
+ money+=25000;served++;
+ moneyEl.textContent="Rp"+money.toLocaleString("id-ID");
+ servedEl.textContent=served;
+ say("Transaksi berhasil! +Rp25.000");
 }
-
-function restock(){
- let cost=50000;
-
- if(game.money<cost){
-  log("Uang tidak cukup untuk restock. Kamu butuh Rp 50.000.");
-  return;
- }
-
- let cap=10+game.rack*10;
- let index=game.stocks.findIndex(v=>v<cap);
-
- if(index===-1){
-  log("Semua rak sudah penuh!");
-  return;
- }
-
- game.money-=cost;
- game.stocks[index]=Math.min(cap,game.stocks[index]+10);
-
- log("Stok "+products[index].name+" berhasil ditambah 10 unit.");
- render();
+function say(t){
+ message=t;messageUntil=performance.now()+2600;hint.textContent=t;
 }
-
-function upgrade(type){
- const data={
-  rack:{cost:100000,field:"rack",name:"Rak tambahan"},
-  promo:{cost:150000,field:"promo",name:"Promosi toko"},
-  cashier:{cost:200000,field:"cashier",name:"Kasir profesional"}
- }[type];
-
- if(game.money<data.cost){
-  log("Uang belum cukup untuk upgrade ini.");
-  return;
+function update(dt,time){
+ // customer spawning
+ if(time-lastSpawn>8500&&customers.length<4){
+  customers.push({x:1.1,y:1.2,state:"toShelf",target:Math.floor(Math.random()*shelves.length),wait:0});
+  lastSpawn=time;
  }
-
- game.money-=data.cost;
- game[data.field]++;
- log(data.name+" berhasil dibeli! Upgrade aktif.");
- render();
+ customers.forEach(c=>{
+  let dest;
+  if(c.state==="toShelf"){
+   const s=shelves[c.target];dest={x:s.x+.5,y:s.y+1};
+   if(Math.hypot(c.x-dest.x,c.y-dest.y)<.16)c.state="toCashier";
+  }else if(c.state==="toCashier"){
+   dest={x:cashier.x+.3,y:cashier.y+1};
+   if(Math.hypot(c.x-dest.x,c.y-dest.y)<.2)c.state="waiting";
+  }
+  if(dest){
+   const dx=dest.x-c.x,dy=dest.y-c.y,d=Math.hypot(dx,dy)||1;
+   c.x+=dx/d*dt*.00035;c.y+=dy/d*dt*.00035;
+  }
+ });
+ // movement
+ let dx=0,dy=0;
+ if(keys.up||keys.ArrowUp) {dx-=1;dy-=1}
+ if(keys.down||keys.ArrowDown){dx+=1;dy+=1}
+ if(keys.left||keys.ArrowLeft){dx-=1;dy+=1}
+ if(keys.right||keys.ArrowRight){dx+=1;dy-=1}
+ if(dx||dy){const d=Math.hypot(dx,dy);move(dx/d,dy/d)}
+ const t=nearestTarget();
+ if(time>messageUntil){
+  if(t?.type==="shelf")hint.textContent="Dekati rak "+t.name+" · tekan INTERAKSI untuk isi stok";
+  else if(t?.type==="cashier")hint.textContent="Dekati kasir · tekan INTERAKSI untuk melayani";
+  else hint.textContent="Jelajahi toko dan dekati rak atau kasir.";
+ }
+ document.getElementById("objective").textContent=
+  customers.some(c=>c.state==="waiting")?"Pelanggan menunggu di kasir!":"Target: layani pelanggan";
 }
+function loop(time){
+ const dt=Math.min(40,time-(lastTime||time));lastTime=time;
+ update(dt,time);draw();requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
 
-render();
-setInterval(spawnCustomer,Math.max(2500,6500-game.promo*800));
+document.getElementById("act").addEventListener("click",interact);
+document.addEventListener("keydown",e=>{
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+ keys[e.key]=true;
+ if(e.key==="e"||e.key==="Enter")interact();
+});
+document.addEventListener("keyup",e=>keys[e.key]=false);
+document.querySelectorAll("[data-dir]").forEach(btn=>{
+ const dir=btn.dataset.dir;
+ const down=e=>{e.preventDefault();keys[dir]=true};
+ const up=e=>{e.preventDefault();keys[dir]=false};
+ btn.addEventListener("pointerdown",down);
+ btn.addEventListener("pointerup",up);
+ btn.addEventListener("pointerleave",up);
+ btn.addEventListener("pointercancel",up);
+});
 </script>
 </body>
 </html>
-
