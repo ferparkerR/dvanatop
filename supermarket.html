@@ -3,419 +3,440 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>DVANATOP — Supermarket Tycoon</title>
-<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>DVANATOP - Supermarket Tycoon</title>
 <style>
+:root{
+ --bg:#101522;--panel:#192337;--panel2:#222f47;--line:#34435e;
+ --text:#f4f6fb;--muted:#9eabc2;--purple:#9272f5;
+ --blue:#568de7;--green:#72d8a7;--yellow:#f5c66c;--red:#ef8585;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101522;color:#f5f6f8;font-family:Arial,sans-serif;overflow-x:hidden}
-header{height:68px;background:#171f30;border-bottom:1px solid #303b50;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
-.logo{font-weight:900;font-size:22px;letter-spacing:1px}.logo span{color:#9475ff}
-.stats{display:flex;gap:7px}
-.stat{background:#252f43;padding:8px 11px;border-radius:12px;font-size:11px;color:#aebbd0}
-.stat b{display:block;color:#83e3b7;font-size:14px;margin-top:4px}
-main{max-width:1050px;margin:auto;padding:12px}
-.topline{display:flex;justify-content:space-between;align-items:center;margin:3px 2px 10px;font-size:12px;color:#aab6ca}
-#storeStatus{color:#83e3b7;font-weight:bold}
-.game-frame{height:min(59vh,650px);min-height:390px;background:#e9e1ca;border:2px solid #34425a;border-radius:18px;overflow:hidden;position:relative}
-#game-container{width:100%;height:100%}
-#game-container canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
-.toast{position:absolute;top:12px;left:12px;right:12px;margin:auto;width:max-content;max-width:90%;background:#172237ed;color:#fff;padding:10px 14px;border-radius:11px;font-size:12px;pointer-events:none;text-align:center;z-index:3}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 4px 5px}
-.dpad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:43px 43px;gap:5px}
-.ctrl{border:1px solid #465575;background:#26334c;color:white;border-radius:12px;font-size:19px;font-weight:bold;touch-action:none}
-.ctrl:active{background:#7059db}
-.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
-.action{background:linear-gradient(120deg,#8060ed,#478bd8);border:0;border-radius:14px;color:white;font-weight:900;font-size:14px;padding:19px 24px;min-width:150px;min-height:60px;touch-action:manipulation}
-.action:active{filter:brightness(1.2)}
-.help{display:flex;justify-content:space-between;gap:8px;color:#9ba9c0;font-size:11px;padding:7px 3px}
-.info{margin-top:12px;background:#192337;border:1px solid #303d55;border-radius:14px;padding:14px}
-.info h3{margin:0 0 9px;font-size:14px}
-.inventory{display:flex;gap:8px;flex-wrap:wrap}
-.item{background:#26334a;border-radius:8px;padding:8px 10px;color:#dce5f4;font-size:12px}
-.item b{color:#8de6bc}
-@media(min-width:700px){.controls{padding-left:45px;padding-right:45px}.game-frame{height:600px}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+header{background:#151e30;border-bottom:1px solid var(--line);padding:15px 18px;position:sticky;top:0;z-index:5}
+.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--purple)}
+.money{font-size:15px;font-weight:bold;color:var(--green);text-align:right}
+.money small{display:block;color:var(--muted);font-size:10px;margin-bottom:3px}
+main{max-width:1100px;margin:auto;padding:17px}
+.hero{border:1px solid #454477;border-radius:19px;padding:21px;background:linear-gradient(120deg,#292d59,#203c5d);position:relative;overflow:hidden}
+.hero:after{content:"🛒";font-size:100px;position:absolute;right:18px;bottom:-10px;opacity:.22}
+.eyebrow{font-size:11px;font-weight:bold;letter-spacing:2px;color:#a9e8ff}
+.hero h1{font-size:27px;margin:12px 0 7px;max-width:75%}
+.hero p{font-size:13px;color:#c2cbe0;line-height:1.5;margin:0;max-width:75%}
+.levelbar{margin-top:17px;max-width:400px}
+.levelrow{display:flex;justify-content:space-between;font-size:11px;color:#d9e0f2;margin-bottom:6px}
+.track{height:8px;border-radius:20px;background:#10182b;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#a17aff,#6ccef3);border-radius:20px;transition:.3s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:13px 0}
+.stat{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:14px;min-width:0}
+.stat .label{font-size:10px;color:var(--muted);letter-spacing:.4px}
+.stat strong{display:block;font-size:18px;margin-top:7px}
+.green{color:var(--green)}.blue{color:#8dddf5}.purple{color:#b6a0ff}.yellow{color:var(--yellow)}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:13px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.sectionhead h2{font-size:17px;margin:0}
+.muted{color:var(--muted);font-size:11px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:12px 0 3px;scrollbar-width:none}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 15px;border-radius:10px;font-size:12px;font-weight:bold}
+.tabs button.active{background:#5948a7;border-color:#806be0;color:white}
+.page{display:none}.page.active{display:block}
+.store-art{border-radius:15px;background:linear-gradient(145deg,#e9d8b5,#b8c99e);padding:15px;color:#26354a;overflow:hidden}
+.store-sign{background:#315b4c;color:#fff;border-radius:9px;text-align:center;padding:12px;font-weight:900;letter-spacing:2px;font-size:16px}
+.store-scene{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}
+.shelf{background:#fff4df;border:2px solid #a98d68;border-radius:8px;padding:9px 5px;text-align:center;box-shadow:0 4px 0 #987c5b}
+.shelf .emoji{font-size:25px}
+.shelf b{display:block;font-size:11px;margin:5px 0}
+.shelf small{font-size:10px;color:#65725f}
+.shelfbar{height:5px;background:#d7d4c6;border-radius:9px;margin-top:8px;overflow:hidden}
+.shelfbar i{display:block;height:100%;background:#69b78a}
+.store-bottom{display:flex;justify-content:space-between;font-size:11px;font-weight:bold;color:#344b3c}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:white;border-radius:11px;padding:13px 10px;font-size:12px;font-weight:bold}
+.btn.primary{background:linear-gradient(110deg,#7658df,#4e8cdb);border:0}
+.btn.greenbtn{background:#245b4b;border-color:#377a63}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.full{grid-column:1/-1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:#202d43;border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}
+.cardtop{display:flex;gap:10px;align-items:center}
+.icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#303e57;font-size:24px;flex-shrink:0}
+.card h3{font-size:13px;margin:0 0 4px}
+.card p{font-size:11px;color:var(--muted);line-height:1.45;margin:5px 0 10px}
+.card .price{font-size:12px;color:var(--green);font-weight:bold;margin:9px 0}
+.card .btn{width:100%;padding:10px 5px}
+.tag{font-size:9px;color:#c2b0ff;background:#40376c;border-radius:20px;padding:5px 7px;display:inline-block;margin-top:6px}
+.productrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #303d53}
+.productrow:last-child{border:0}
+.producticon{font-size:26px;width:38px;text-align:center}
+.productinfo{flex:1;min-width:0}
+.productinfo b{font-size:12px;display:block}
+.productinfo small{color:var(--muted);font-size:10px}
+.productright{text-align:right}
+.productright b{font-size:12px;display:block}
+.productright button{margin-top:5px}
+.smallbtn{border:1px solid var(--line);background:#2b3a53;color:white;border-radius:8px;padding:7px 9px;font-size:10px}
+.employee{display:flex;gap:12px;align-items:center}
+.employee .icon{width:48px;height:48px}
+.employeeinfo{flex:1;min-width:0}
+.employeeinfo b{font-size:13px}
+.employeeinfo small{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.4}
+.employeefoot{display:flex;justify-content:space-between;align-items:center;margin-top:11px;padding-top:9px;border-top:1px solid var(--line)}
+.log{font-size:11px;color:#c3cde0;line-height:1.7}
+.logline{padding:6px 0;border-bottom:1px solid #2b3850}
+.notice{background:#28354c;border-radius:10px;padding:11px;color:#c7d4e9;font-size:11px;line-height:1.5;margin-bottom:12px}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}
+footer{text-align:center;color:#65728a;font-size:10px;padding:24px}
+@media(max-width:600px){
+ main{padding:12px}
+ .hero{padding:18px}
+ .hero h1{font-size:23px}
+ .hero p{max-width:85%}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:1fr}
+ .store-scene{gap:6px}
+ .shelf{padding:7px 3px}
+ .shelf .emoji{font-size:22px}
+ .section{padding:13px}
+}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">DVANA<span>TOP</span></div>
- <div class="stats">
-  <div class="stat">UANG<b id="money">Rp500.000</b></div>
-  <div class="stat">PELANGGAN<b id="served">0</b></div>
+ <div class="head">
+  <div class="logo">DVANA<span>TOP</span></div>
+  <div class="money"><small>SALDO TOKO</small><span id="money">Rp500.000</span></div>
  </div>
 </header>
+
 <main>
- <div class="topline">
-  <span>SUPERMARKET TYCOON · DAY 1</span>
-  <span id="storeStatus">● TOKO BUKA</span>
- </div>
-
- <div class="game-frame">
-  <div id="game-container"></div>
-  <div class="toast" id="toast">Selamat datang! Dekati rak untuk mengisi produk.</div>
- </div>
-
- <div class="controls">
-  <div class="dpad">
-   <button class="ctrl up" data-dir="up">▲</button>
-   <button class="ctrl left" data-dir="left">◀</button>
-   <button class="ctrl down" data-dir="down">▼</button>
-   <button class="ctrl right" data-dir="right">▶</button>
+ <section class="hero">
+  <div class="eyebrow">SUPERMARKET TYCOON</div>
+  <h1 id="storeName">DVANA MART</h1>
+  <p>Bangun supermarket impianmu. Kelola produk, rekrut karyawan, dan kembangkan bisnismu menjadi toko terbesar!</p>
+  <div class="levelbar">
+   <div class="levelrow"><b id="level">LEVEL 1 · PEMULA</b><span id="xpText">0 / 100 XP</span></div>
+   <div class="track"><div class="fill" id="xpBar"></div></div>
   </div>
-  <button class="action" id="interact">INTERAKSI</button>
- </div>
+ </section>
 
- <div class="help">
-  <span>Gerakkan karakter dan jelajahi toko.</span>
-  <span id="objective">Target: layani pelanggan</span>
- </div>
+ <section class="stats">
+  <div class="stat"><div class="label">PENDAPATAN HARI INI</div><strong class="green" id="income">Rp0</strong></div>
+  <div class="stat"><div class="label">PELANGGAN</div><strong class="blue" id="customers">0</strong></div>
+  <div class="stat"><div class="label">KARYAWAN</div><strong class="purple" id="staffCount">0</strong></div>
+  <div class="stat"><div class="label">HARI OPERASIONAL</div><strong class="yellow" id="day">1</strong></div>
+ </section>
 
- <div class="info">
-  <h3>INVENTARIS TOKO</h3>
-  <div class="inventory">
-   <div class="item">📦 Kardus: <b id="cartons">3</b></div>
-   <div class="item">🥖 Roti: <b id="bread">8/10</b></div>
-   <div class="item">🥛 Susu: <b id="milk">8/10</b></div>
-   <div class="item">🥤 Minuman: <b id="drink">8/10</b></div>
+ <nav class="tabs">
+  <button class="active" data-tab="overview">🏪 Toko</button>
+  <button data-tab="products">📦 Produk</button>
+  <button data-tab="staff">👨‍💼 Karyawan</button>
+  <button data-tab="upgrade">⭐ Upgrade</button>
+ </nav>
+
+ <section class="page active" id="overview">
+  <div class="section">
+   <div class="sectionhead"><h2>🏬 Kondisi Supermarket</h2><span class="tag" id="openTag">TOKO TUTUP</span></div>
+   <div class="store-art">
+    <div class="store-sign" id="sign">DVANA MART</div>
+    <div class="store-scene" id="shelfScene"></div>
+    <div class="store-bottom"><span>🛒 SUPERMARKET</span><span id="reputation">⭐ 1.0</span></div>
+   </div>
+   <div class="actions">
+    <button class="btn primary full" id="openBtn" onclick="toggleStore()">▶ BUKA TOKO</button>
+    <button class="btn greenbtn" onclick="serveCustomer()">🧾 LAYANI PELANGGAN</button>
+    <button class="btn" onclick="restockAll()">📦 ISI ULANG STOK</button>
+    <button class="btn full" onclick="endDay()">🌙 SELESAIKAN HARI INI</button>
+   </div>
+   <p class="muted" style="line-height:1.5;margin-bottom:0">Tips: buka toko untuk mendapatkan pelanggan. Karyawan kasir dapat membantu melayani transaksi secara otomatis.</p>
   </div>
- </div>
+
+  <div class="section">
+   <div class="sectionhead"><h2>📋 Aktivitas Terbaru</h2><span class="muted">Catatan toko</span></div>
+   <div class="log" id="activity"></div>
+  </div>
+ </section>
+
+ <section class="page" id="products">
+  <div class="section">
+   <div class="sectionhead"><h2>📦 Manajemen Produk</h2><span class="muted">Atur stok dan harga</span></div>
+   <div class="notice">Beli stok untuk menjaga rak tetap penuh. Produk dengan harga lebih tinggi memberi keuntungan lebih besar, tetapi harga yang terlalu mahal bisa mengurangi minat pelanggan.</div>
+   <div id="productList"></div>
+  </div>
+ </section>
+
+ <section class="page" id="staff">
+  <div class="section">
+   <div class="sectionhead"><h2>👥 Tim Karyawan</h2><span class="tag" id="staffTag">0 KARYAWAN</span></div>
+   <div class="notice">Karyawan membutuhkan gaji setiap pergantian hari. Pilih karyawan sesuai kebutuhan supermarketmu.</div>
+   <div id="staffList"></div>
+  </div>
+  <div class="section">
+   <div class="sectionhead"><h2>➕ Rekrut Karyawan</h2><span class="muted">Investasi tim</span></div>
+   <div class="cards" id="hireList"></div>
+  </div>
+ </section>
+
+ <section class="page" id="upgrade">
+  <div class="section">
+   <div class="sectionhead"><h2>⭐ Pengembangan Toko</h2><span class="muted">Buat toko lebih besar</span></div>
+   <div class="cards" id="upgradeList"></div>
+  </div>
+ </section>
 </main>
+<footer>DVANATOP · SUPERMARKET TYCOON · PROTOTYPE 1.0</footer>
 
 <script>
-const W=900,H=650;
-const TILE_W=72,TILE_H=36;
-const ORIGIN={x:450,y:115};
-
-let gameState={
- money:500000,
- served:0,
- cartons:3,
- shelves:[
-  {x:3,y:2,name:"ROTI",stock:8,max:10,color:0xe5a45e,emoji:"🥖"},
-  {x:5,y:2,name:"SUSU",stock:8,max:10,color:0x8bcde0,emoji:"🥛"},
-  {x:7,y:2,name:"MINUMAN",stock:8,max:10,color:0x9b87e9,emoji:"🥤"},
-  {x:3,y:5,name:"SNACK",stock:8,max:10,color:0xe7bd65,emoji:"🍪"},
-  {x:5,y:5,name:"BUAH",stock:8,max:10,color:0x83c982,emoji:"🍎"}
- ]
+const defaults={
+ money:500000,day:1,income:0,customers:0,served:0,
+ xp:0,level:1,reputation:1,open:false,
+ shelves:1,marketing:0,capacity:10,storeLevel:1,
+ products:[
+  {name:"Roti",emoji:"🥖",stock:10,price:8000,cost:4000,base:8000},
+  {name:"Susu",emoji:"🥛",stock:10,price:12000,cost:7000,base:12000},
+  {name:"Minuman",emoji:"🥤",stock:10,price:7000,cost:3000,base:7000},
+  {name:"Snack",emoji:"🍪",stock:10,price:9000,cost:4500,base:9000},
+  {name:"Buah",emoji:"🍎",stock:10,price:10000,cost:5000,base:10000}
+ ],
+ staff:[],activity:["Toko DVANA MART berhasil didirikan!"],
+ upgrades:{display:0,marketing:0,capacity:0}
 };
-const controls={up:false,down:false,left:false,right:false};
-let sceneRef;
-let toastTimer;
-function moneyText(n){return "Rp"+n.toLocaleString("id-ID")}
-function refreshUI(){
- document.getElementById("money").textContent=moneyText(gameState.money);
- document.getElementById("served").textContent=gameState.served;
- document.getElementById("cartons").textContent=gameState.cartons;
- document.getElementById("bread").textContent=gameState.shelves[0].stock+"/10";
- document.getElementById("milk").textContent=gameState.shelves[1].stock+"/10";
- document.getElementById("drink").textContent=gameState.shelves[2].stock+"/10";
+let state;
+try{
+ const saved=JSON.parse(localStorage.getItem("dvanatop_tycoon_v1"));
+ state=saved?{...structuredClone(defaults),...saved}:structuredClone(defaults);
+ if(!Array.isArray(state.products)||!Array.isArray(state.staff))throw Error();
+}catch(e){state=structuredClone(defaults)}
+let autoTimer=null;
+
+const jobs=[
+ {id:"cashier",name:"Kasir",emoji:"🧑‍💼",cost:80000,wage:15000,desc:"Melayani pelanggan otomatis setiap beberapa detik saat toko buka."},
+ {id:"stock",name:"Petugas Stok",emoji:"📦",cost:65000,wage:10000,desc:"Mengisi stok produk yang hampir habis secara otomatis."},
+ {id:"manager",name:"Manajer Toko",emoji:"👔",cost:180000,wage:30000,desc:"Meningkatkan keuntungan transaksi dan reputasi toko."},
+ {id:"cleaner",name:"Petugas Kebersihan",emoji:"🧹",cost:50000,wage:8000,desc:"Meningkatkan reputasi dan menarik lebih banyak pelanggan."}
+];
+const upgrades=[
+ {id:"display",name:"Rak Premium",emoji:"🛒",cost:120000,desc:"Meningkatkan kapasitas stok semua produk sebanyak 5."},
+ {id:"marketing",name:"Promosi Toko",emoji:"📣",cost:150000,desc:"Meningkatkan peluang datangnya pelanggan."},
+ {id:"capacity",name:"Perluasan Toko",emoji:"🏬",cost:300000,desc:"Meningkatkan reputasi dan membuka ruang usaha lebih besar."}
+];
+const $=id=>document.getElementById(id);
+function fmt(n){return "Rp"+Math.floor(n).toLocaleString("id-ID")}
+function save(){localStorage.setItem("dvanatop_tycoon_v1",JSON.stringify(state))}
+function log(text){
+ state.activity.unshift("Hari "+state.day+" · "+text);
+ state.activity=state.activity.slice(0,8);
 }
 function toast(text){
- const el=document.getElementById("toast");
- el.textContent=text;
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.textContent="Jelajahi toko dan dekati objek untuk berinteraksi.",3000);
+ alert(text);
 }
-function iso(x,y){
- return {x:ORIGIN.x+(x-y)*TILE_W/2,y:ORIGIN.y+(x+y)*TILE_H/2};
-}
-function poly(g,points,color,line=0x000000,alpha=1){
- g.fillStyle(color,alpha);
- g.fillPoints(points.map(p=>new Phaser.Math.Vector2(p.x,p.y)),true);
- if(line!==null){g.lineStyle(1.5,line,1);g.strokePoints(points.map(p=>new Phaser.Math.Vector2(p.x,p.y)),true)}
-}
-function diamond(g,x,y,color){
- const p=iso(x,y);
- poly(g,[
-  {x:p.x,y:p.y},
-  {x:p.x+TILE_W/2,y:p.y+TILE_H/2},
-  {x:p.x,y:p.y+TILE_H},
-  {x:p.x-TILE_W/2,y:p.y+TILE_H/2}
- ],color,0xc9c1ad);
-}
-function drawBox(g,x,y,w,d,h,top,left,right){
- const p=iso(x,y);
- const a=TILE_W/2,b=TILE_H/2,z=h;
- poly(g,[
-  {x:p.x,y:p.y-z},
-  {x:p.x+w*a,y:p.y+w*b-z},
-  {x:p.x+(w-d)*a,y:p.y+(w+d)*b-z},
-  {x:p.x-d*a,y:p.y+d*b-z}
- ],top,null);
- poly(g,[
-  {x:p.x-d*a,y:p.y+d*b-z},
-  {x:p.x+(w-d)*a,y:p.y+(w+d)*b-z},
-  {x:p.x+(w-d)*a,y:p.y+(w+d)*b},
-  {x:p.x-d*a,y:p.y+d*b}
- ],left,null);
- poly(g,[
-  {x:p.x+w*a,y:p.y+w*b-z},
-  {x:p.x+(w-d)*a,y:p.y+(w+d)*b-z},
-  {x:p.x+(w-d)*a,y:p.y+(w+d)*b},
-  {x:p.x+w*a,y:p.y+w*b}
- ],right,null);
-}
-class Supermarket extends Phaser.Scene{
- constructor(){super("market")}
- create(){
-  sceneRef=this;
-  this.g=this.add.graphics();
-  this.player={x:1.7,y:7.1};
-  this.customers=[];
-  this.lastSpawn=0;
-  this.spawnDelay=7000;
-  this.keys=this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT");
-  this.labels=[];
-  gameState.shelves.forEach(s=>{
-   const p=iso(s.x+.35,s.y+.25);
-   const t=this.add.text(p.x,p.y+7,s.name,{
-    fontFamily:"Arial",fontSize:"12px",fontStyle:"bold",color:"#26334b",
-    backgroundColor:"#fff4d9",padding:{x:5,y:3}
-   }).setOrigin(.5);
-   this.labels.push(t);
-  });
-  this.add.text(450,34,"DVANA MART",{
-   fontFamily:"Arial",fontSize:"24px",fontStyle:"bold",color:"#fff"
-  }).setOrigin(.5);
-  this.add.text(450,62,"FRESH MARKET  •  OPEN DAILY",{
-   fontFamily:"Arial",fontSize:"11px",color:"#d9e8d8",letterSpacing:2
-  }).setOrigin(.5);
-  this.add.text(115,535,"GUDANG",{
-   fontFamily:"Arial",fontSize:"12px",fontStyle:"bold",color:"#ffffff",
-   backgroundColor:"#65765e",padding:{x:8,y:5}
-  }).setOrigin(.5);
-  this.add.text(755,500,"KASIR",{
-   fontFamily:"Arial",fontSize:"13px",fontStyle:"bold",color:"#ffffff",
-   backgroundColor:"#4c765c",padding:{x:8,y:5}
-  }).setOrigin(.5);
-  this.input.keyboard.on("keydown-E",()=>this.interact());
-  this.input.keyboard.on("keydown-ENTER",()=>this.interact());
-  refreshUI();
- }
- drawPerson(x,y,shirt,player=false,walk=0){
-  const g=this.g,p=iso(x,y);
-  g.fillStyle(0x000000,.18);g.fillEllipse(p.x,p.y+2,22,10);
-  // legs
-  g.fillStyle(0x34445b,1);
-  g.fillRoundedRect(p.x-7,p.y-23+Math.sin(walk)*2,6,17,2);
-  g.fillRoundedRect(p.x+1,p.y-23-Math.sin(walk)*2,6,17,2);
-  // body
-  g.fillStyle(shirt,1);g.fillRoundedRect(p.x-10,p.y-43,20,23,5);
-  // arms
-  g.fillStyle(0xe6b68e,1);
-  g.fillRoundedRect(p.x-14,p.y-39,5,15,3);
-  g.fillRoundedRect(p.x+9,p.y-39,5,15,3);
-  // head
-  g.fillStyle(0xf0c49d,1);g.fillCircle(p.x,p.y-51,9);
-  g.fillStyle(0x554035,1);g.fillEllipse(p.x,p.y-58,17,8);
-  if(player){
-   g.fillStyle(0x26334b,1);g.fillRoundedRect(p.x-14,p.y-78,28,13,5);
-   this.addLabelIfNeeded(p.x,p.y-77,"KAMU");
-  }
- }
- addLabelIfNeeded(x,y,text){
-  // player label is drawn using a small dynamic text object
-  if(!this.playerLabel){
-   this.playerLabel=this.add.text(x,y,text,{fontSize:"10px",fontStyle:"bold",color:"#ffffff",stroke:"#26334b",strokeThickness:3}).setOrigin(.5);
-  }
-  this.playerLabel.setPosition(x,y);
- }
- drawShelf(s){
-  const g=this.g;
-  drawBox(g,s.x,s.y,.9,.55,57,0xf2e6ca,0xc6ae8b,0xa78c68);
-  const p=iso(s.x+.35,s.y+.28);
-  // shelf boards
-  for(let row=0;row<3;row++){
-   const yy=p.y-43+row*13;
-   g.fillStyle(0x765b3f,1);g.fillRect(p.x-23,yy,45,4);
-   for(let i=0;i<4;i++){
-    g.fillStyle([s.color,0xf1d69b,0x8ebd91,0xd88b78][i%4],1);
-    g.fillRoundedRect(p.x-19+i*11,yy-9,8,9,2);
-   }
-  }
-  g.fillStyle(0xffffff,1);g.fillRoundedRect(p.x-23,p.y+10,46,13,3);
-  g.fillStyle(0x30435a,1);g.fillRect(p.x-18,p.y+14,36,2);
- }
- drawCashier(){
-  const g=this.g;
-  drawBox(g,8,6,1,.65,35,0x7eb18a,0x56866c,0x3e7157);
-  const p=iso(8.35,6.25);
-  g.fillStyle(0x25364a,1);g.fillRoundedRect(p.x-12,p.y-35,24,13,3);
-  g.fillStyle(0x9de3bd,1);g.fillRoundedRect(p.x-8,p.y-32,16,7,2);
-  g.fillStyle(0xffffff,1);g.fillCircle(p.x+20,p.y-22,4);
- }
- drawWorld(time){
-  const g=this.g;g.clear();
-  // Background
-  g.fillStyle(0xdde4d1,1);g.fillRect(0,0,W,H);
-  g.fillStyle(0xf0e9d6,1);g.fillRect(0,80,W,H-80);
-  // Floor tiles
-  for(let sum=0;sum<19;sum++){
-   for(let x=0;x<10;x++){
-    const y=sum-x;
-    if(y>=0&&y<9)diamond(g,x,y,(x+y)%2?0xe9dfc8:0xf2e9d7);
-   }
-  }
-  // outer walls
-  drawBox(g,0,0,10,.18,62,0xf8f0dd,0xb5c6b2,0x92aa97);
-  drawBox(g,0,0,.18,9,62,0xf8f0dd,0xb5c6b2,0x92aa97);
-  // windows
-  for(let i=1;i<9;i+=2){
-   const p=iso(i,0);
-   g.fillStyle(0x9dd6d8,1);g.fillRect(p.x-16,p.y-48,25,23);
-   g.lineStyle(2,0xffffff,1);g.strokeRect(p.x-16,p.y-48,25,23);
-  }
-  // decorative entrance mat
-  const entrance=iso(8.7,8);
-  g.fillStyle(0x92b89a,1);g.fillRoundedRect(entrance.x-36,entrance.y-15,65,19,5);
-  // shelves
-  gameState.shelves.forEach(s=>this.drawShelf(s));
-  // stockroom
-  drawBox(g,.5,6.7,.8,.7,43,0xc59c69,0x9c7449,0x805c3c);
-  const warehouse=iso(.8,7);
-  g.fillStyle(0xf8e8bd,1);g.fillRect(warehouse.x-18,warehouse.y-49,35,20);
-  g.fillStyle(0x735b3d,1);g.fillRect(warehouse.x-14,warehouse.y-44,27,4);
-  // checkout
-  this.drawCashier();
-  // customer path markers
-  g.lineStyle(2,0x9bc4a1,.5);
-  const a=iso(1,1),b=iso(8,6);
-  g.lineBetween(a.x,a.y,b.x,b.y);
-  // people sorted by depth
-  const actors=[
-   ...this.customers.map(c=>({...c,kind:"customer"})),
-   {...this.player,kind:"player"}
-  ].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
-  actors.forEach((a,i)=>{
-   let walk=Math.sin(time/140+i)*.7;
-   this.drawPerson(a.x,a.y,a.kind==="player"?0x4d8bd7:a.color,a.kind==="player",walk);
-  });
-  // stock level indicators
-  gameState.shelves.forEach(s=>{
-   const p=iso(s.x+.35,s.y+.28);
-   g.fillStyle(0xffffff,1);g.fillRoundedRect(p.x-22,p.y+28,44,5,2);
-   g.fillStyle(0x78b98b,1);g.fillRoundedRect(p.x-22,p.y+28,44*s.stock/s.max,5,2);
-  });
- }
- spawnCustomer(){
-  if(this.customers.length>=5)return;
-  const shelfIndex=Phaser.Math.Between(0,gameState.shelves.length-1);
-  this.customers.push({
-   x:1.2,y:1.1,
-   target:shelfIndex,
-   state:"browse",
-   wait:0,
-   color:[0xe58c68,0x668fc6,0x9a78b9,0xd2a34d][Phaser.Math.Between(0,3)]
-  });
- }
- update(time,delta){
-  const speed=.0032*delta;
-  let dx=0,dy=0;
-  const k=this.keys;
-  if(controls.up||k.W.isDown||k.UP.isDown){dx-=1;dy-=1}
-  if(controls.down||k.S.isDown||k.DOWN.isDown){dx+=1;dy+=1}
-  if(controls.left||k.A.isDown||k.LEFT.isDown){dx-=1;dy+=1}
-  if(controls.right||k.D.isDown||k.RIGHT.isDown){dx+=1;dy-=1}
-  if(dx||dy){
-   const len=Math.hypot(dx,dy);
-   const nx=Phaser.Math.Clamp(this.player.x+dx/len*speed,.45,9.35);
-   const ny=Phaser.Math.Clamp(this.player.y+dy/len*speed,.45,8.45);
-   this.player.x=nx;this.player.y=ny;
-  }
-  if(time-this.lastSpawn>this.spawnDelay){
-   this.spawnCustomer();this.lastSpawn=time;
-  }
-  this.customers.forEach(c=>{
-   let dest=null;
-   if(c.state==="browse"){
-    const s=gameState.shelves[c.target];
-    dest={x:s.x+.5,y:s.y+1.05};
-    if(Phaser.Math.Distance.Between(c.x,c.y,dest.x,dest.y)<.18){
-     c.state="checkout";
-    }
-   }else if(c.state==="checkout"){
-    dest={x:7.5,y:6.6};
-    if(Phaser.Math.Distance.Between(c.x,c.y,dest.x,dest.y)<.22){
-     c.state="waiting";c.wait=0;
-    }
-   }else if(c.state==="waiting"){
-    c.wait+=delta;
-   }
-   if(dest){
-    const vx=dest.x-c.x,vy=dest.y-c.y,len=Math.hypot(vx,vy)||1;
-    const step=Math.min(.0018*delta,len);
-    c.x+=vx/len*step;c.y+=vy/len*step;
-   }
-  });
-  this.customers=this.customers.filter(c=>!(c.state==="waiting"&&c.wait>90000));
-  this.drawWorld(time);
-  const target=this.nearestTarget();
-  if(target){
-   document.getElementById("objective").textContent=target.type==="shelf"?"Isi stok "+target.name:target.type==="cashier"?"Layani pelanggan":"Beli kardus stok";
-  }else{
-   document.getElementById("objective").textContent=this.customers.some(c=>c.state==="waiting")?"Pelanggan menunggu!":"Jelajahi supermarket";
-  }
- }
- nearestTarget(){
-  let best=null,dist=999;
-  for(const s of gameState.shelves){
-   const d=Phaser.Math.Distance.Between(this.player.x,this.player.y,s.x+.4,s.y+.6);
-   if(d<dist){dist=d;best={type:"shelf",data:s,d}}
-  }
-  const cd=Phaser.Math.Distance.Between(this.player.x,this.player.y,8.3,6.8);
-  if(cd<dist){dist=cd;best={type:"cashier",d:cd}}
-  const wd=Phaser.Math.Distance.Between(this.player.x,this.player.y,.9,7.1);
-  if(wd<dist){dist=wd;best={type:"warehouse",d:wd}}
-  return dist<1.35?best:null;
- }
- interact(){
-  const t=this.nearestTarget();
-  if(!t){toast("Dekati rak, gudang, atau kasir terlebih dahulu.");return}
-  if(t.type==="shelf"){
-   const s=t.data;
-   if(s.stock>=s.max){toast("Rak "+s.name+" masih penuh!");return}
-   if(gameState.cartons<=0){toast("Kardus habis! Pergi ke gudang untuk membeli stok.");return}
-   const amount=Math.min(5,s.max-s.stock);
-   s.stock+=amount;gameState.cartons--;
-   refreshUI();toast("Rak "+s.name+" berhasil diisi +"+amount+" produk!");
-  }else if(t.type==="warehouse"){
-   if(gameState.money<20000){toast("Uang tidak cukup untuk membeli kardus.");return}
-   gameState.money-=20000;gameState.cartons+=2;
-   refreshUI();toast("Kamu membeli 2 kardus stok. -Rp20.000");
-  }else if(t.type==="cashier"){
-   const index=this.customers.findIndex(c=>c.state==="waiting");
-   if(index<0){toast("Belum ada pelanggan yang mengantre.");return}
-   this.customers.splice(index,1);
-   gameState.money+=25000;gameState.served++;
-   refreshUI();toast("Transaksi berhasil! +Rp25.000");
-  }
+function addXP(amount){
+ state.xp+=amount;
+ while(state.xp>=state.level*100){
+  state.xp-=state.level*100;
+  state.level++;
+  state.money+=50000;
+  log("Naik ke level "+state.level+"! Bonus Rp50.000");
  }
 }
-const config={
- type:Phaser.AUTO,
- parent:"game-container",
- width:W,height:H,
- backgroundColor:"#e9e1ca",
- scene:[Supermarket],
- scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},
- render:{antialias:true,pixelArt:false},
- fps:{target:60}
-};
-const game=new Phaser.Game(config);
-document.getElementById("interact").addEventListener("click",()=>{
- if(sceneRef)sceneRef.interact();
-});
-document.querySelectorAll("[data-dir]").forEach(btn=>{
- const dir=btn.dataset.dir;
- const down=e=>{e.preventDefault();controls[dir]=true};
- const up=e=>{e.preventDefault();controls[dir]=false};
- btn.addEventListener("pointerdown",down);
- btn.addEventListener("pointerup",up);
- btn.addEventListener("pointerleave",up);
- btn.addEventListener("pointercancel",up);
-});
-document.addEventListener("contextmenu",e=>e.preventDefault());
+function staffCount(){return state.staff.length}
+function hasJob(id){return state.staff.some(s=>s.id===id)}
+function jobCount(id){return state.staff.filter(s=>s.id===id).length}
+function maxStock(){return 10+state.upgrades.display*5}
+function refresh(){
+ $("money").textContent=fmt(state.money);
+ $("income").textContent=fmt(state.income);
+ $("customers").textContent=state.customers;
+ $("staffCount").textContent=staffCount();
+ $("day").textContent=state.day;
+ $("level").textContent="LEVEL "+state.level+" · "+(state.level<3?"PEMULA":state.level<6?"PENGUSAHA":"BISNIS BESAR");
+ $("xpText").textContent=state.xp+" / "+(state.level*100)+" XP";
+ $("xpBar").style.width=(state.xp/(state.level*100)*100)+"%";
+ $("reputation").textContent="⭐ "+state.reputation.toFixed(1);
+ $("staffTag").textContent=staffCount()+" KARYAWAN";
+ $("openTag").textContent=state.open?"TOKO BUKA":"TOKO TUTUP";
+ $("openTag").style.color=state.open?"#72d8a7":"#f5c66c";
+ $("openBtn").textContent=state.open?"■ TUTUP TOKO":"▶ BUKA TOKO";
+ $("storeStatus");
+ $("shelfScene").innerHTML=state.products.slice(0,3).map(p=>`
+  <div class="shelf">
+   <div class="emoji">${p.emoji}</div><b>${p.name}</b>
+   <small>${p.stock}/${maxStock()} stok</small>
+   <div class="shelfbar"><i style="width:${p.stock/maxStock()*100}%"></i></div>
+  </div>`).join("");
+ $("activity").innerHTML=state.activity.map(a=>`<div class="logline">• ${a}</div>`).join("");
+ $("productList").innerHTML=state.products.map((p,i)=>`
+  <div class="productrow">
+   <div class="producticon">${p.emoji}</div>
+   <div class="productinfo"><b>${p.name}</b><small>Stok ${p.stock}/${maxStock()} · Modal ${fmt(p.cost)}</small></div>
+   <div class="productright"><b>${fmt(p.price)}</b><button class="smallbtn" onclick="changePrice(${i})">Atur harga</button></div>
+  </div>`).join("");
+ renderStaff();
+ renderHiring();
+ renderUpgrades();
+ save();
+}
+function toggleStore(){
+ state.open=!state.open;
+ log(state.open?"Toko mulai beroperasi.":"Toko ditutup.");
+ refresh();
+}
+function serveCustomer(auto=false){
+ if(!state.open){if(!auto)toast("Buka toko terlebih dahulu!");return false}
+ const available=state.products.filter(p=>p.stock>0);
+ if(!available.length){if(!auto)toast("Semua stok habis! Isi ulang produk.");return false}
+ // Produk dengan stok tersedia dipilih secara acak
+ const p=available[Math.floor(Math.random()*available.length)];
+ const managerBonus=1+jobCount("manager")*.05;
+ const priceFactor=p.price/p.base;
+ const demand=Math.max(.35,1-(priceFactor-1)*.7);
+ if(Math.random()>Math.min(1,demand)){
+  if(!auto)toast("Pelanggan tidak jadi membeli karena harga terlalu tinggi.");
+  return false;
+ }
+ p.stock--;
+ const earning=Math.floor(p.price*managerBonus);
+ state.money+=earning;
+ state.income+=earning;
+ state.customers++;
+ state.served++;
+ addXP(8);
+ if(!auto)log("Menjual "+p.name+" · "+fmt(earning));
+ refresh();
+ return true;
+}
+function restockAll(){
+ let total=0,cost=0;
+ state.products.forEach(p=>{
+  const amount=maxStock()-p.stock;
+  if(amount>0){
+   const affordable=Math.min(amount,Math.floor(state.money/p.cost));
+   p.stock+=affordable;state.money-=affordable*p.cost;
+   cost+=affordable*p.cost;total+=affordable;
+  }
+ });
+ if(total===0){toast("Tidak ada stok yang bisa dibeli atau uang tidak cukup.");return}
+ log("Membeli "+total+" unit stok · "+fmt(cost));
+ refresh();
+}
+function buyProduct(i){
+ const p=state.products[i];
+ const amount=Math.min(5,maxStock()-p.stock);
+ const cost=amount*p.cost;
+ if(amount<=0){toast("Stok sudah penuh!");return}
+ if(state.money<cost){toast("Uang tidak cukup!");return}
+ state.money-=cost;p.stock+=amount;
+ log("Membeli "+amount+" unit "+p.name+" · "+fmt(cost));
+ refresh();
+}
+function changePrice(i){
+ const p=state.products[i];
+ const answer=prompt("Masukkan harga jual untuk "+p.name+" (modal "+fmt(p.cost)+")",p.price);
+ if(answer===null)return;
+ const price=Math.floor(Number(answer));
+ if(!Number.isFinite(price)||price<=0){toast("Harga tidak valid.");return}
+ p.price=price;
+ log("Harga "+p.name+" diubah menjadi "+fmt(price));
+ refresh();
+}
+function hire(id){
+ const j=jobs.find(x=>x.id===id);
+ if(state.money<j.cost){toast("Uang tidak cukup untuk merekrut karyawan.");return}
+ if(jobCount(id)>=3){toast("Maksimal 3 karyawan untuk setiap posisi.");return}
+ state.money-=j.cost;
+ state.staff.push({id,name:j.name,emoji:j.emoji,wage:j.wage});
+ log("Merekrut "+j.name+" · biaya "+fmt(j.cost));
+ refresh();
+}
+function fire(index){
+ const s=state.staff[index];
+ if(!confirm("Berhentikan "+s.name+"?"))return;
+ state.staff.splice(index,1);
+ log(s.name+" berhenti bekerja.");
+ refresh();
+}
+function renderStaff(){
+ $("staffList").innerHTML=state.staff.length?state.staff.map((s,i)=>`
+ <div class="productrow">
+  <div class="producticon">${s.emoji}</div>
+  <div class="productinfo"><b>${s.name}</b><small>Gaji harian ${fmt(s.wage)}</small></div>
+  <button class="smallbtn" onclick="fire(${i})">Berhentikan</button>
+ </div>`).join(""):`<div class="empty">Belum ada karyawan. Rekrut tim pertamamu di bawah!</div>`;
+}
+function renderHiring(){
+ $("hireList").innerHTML=jobs.map(j=>{
+  const count=jobCount(j.id);
+  return `<div class="card">
+   <div class="cardtop"><div class="icon">${j.emoji}</div><div><h3>${j.name}</h3><span class="muted">${count}/3 orang</span></div></div>
+   <p>${j.desc}</p>
+   <div class="price">Rekrut: ${fmt(j.cost)}<br><span class="muted">Gaji: ${fmt(j.wage)} / hari</span></div>
+   <button class="btn primary" onclick="hire('${j.id}')" ${count>=3?"disabled":""}>+ REKRUT</button>
+  </div>`;
+ }).join("");
+}
+function buyUpgrade(id){
+ const u=upgrades.find(x=>x.id===id);
+ const level=state.upgrades[id];
+ const cost=u.cost*(level+1);
+ if(state.money<cost){toast("Uang tidak cukup untuk upgrade ini.");return}
+ state.money-=cost;state.upgrades[id]++;
+ if(id==="capacity")state.reputation+=.5;
+ if(id==="marketing")state.reputation+=.2;
+ log("Upgrade "+u.name+" ke level "+state.upgrades[id]);
+ addXP(20);
+ refresh();
+}
+function renderUpgrades(){
+ $("upgradeList").innerHTML=upgrades.map(u=>{
+  const level=state.upgrades[u.id],cost=u.cost*(level+1);
+  return `<div class="card">
+   <div class="cardtop"><div class="icon">${u.emoji}</div><div><h3>${u.name}</h3><span class="muted">Level ${level}</span></div></div>
+   <p>${u.desc}</p>
+   <div class="price">Harga: ${fmt(cost)}</div>
+   <button class="btn primary" onclick="buyUpgrade('${u.id}')">UPGRADE</button>
+  </div>`;
+ }).join("");
+}
+function endDay(){
+ if(state.open){toast("Tutup toko terlebih dahulu sebelum mengakhiri hari.");return}
+ if(!confirm("Selesaikan hari "+state.day+" dan bayar gaji karyawan?"))return;
+ const wages=state.staff.reduce((sum,s)=>sum+s.wage,0);
+ if(state.money<wages){
+  toast("Uang tidak cukup untuk membayar seluruh gaji! Kurangi jumlah karyawan atau tambah pendapatan.");
+  return;
+ }
+ state.money-=wages;
+ state.day++;
+ state.income=0;state.customers=0;
+ const cleanerBonus=jobCount("cleaner")*.1;
+ state.reputation=Math.min(5,state.reputation+cleanerBonus);
+ log("Hari selesai. Gaji karyawan dibayar "+fmt(wages)+".");
+ refresh();
+ toast("Hari baru dimulai! Gaji karyawan: "+fmt(wages));
+}
+function autoWork(){
+ if(!state.open)return;
+ if(hasJob("cashier"))serveCustomer(true);
+ if(hasJob("stock")){
+  const p=state.products.find(p=>p.stock<maxStock());
+  if(p&&state.money>=p.cost){
+   p.stock++;state.money-=p.cost;
+  }
+ }
+ if(hasJob("manager")){
+  // Bonus manager diberikan melalui transaksi
+ }
+ refresh();
+}
+function switchTab(tab){
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===tab));
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+setInterval(autoWork,10000);
+refresh();
 </script>
 </body>
 </html>
