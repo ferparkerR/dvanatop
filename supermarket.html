@@ -3,30 +3,38 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>DVANATOP — Supermarket Simulator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>DVANATOP — Supermarket Tycoon</title>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:#f4f6ff;font-family:Arial,sans-serif;overflow:hidden}
-header{height:66px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;background:#10172a;border-bottom:1px solid #27314d}
-.logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:#9274ff}
-.stats{display:flex;gap:8px;font-size:12px}
-.stat{background:#1c2740;border:1px solid #34405e;border-radius:10px;padding:8px 10px}
-.stat b{display:block;color:#78e6bd;font-size:14px;margin-top:3px}
-main{height:calc(100dvh - 66px);display:flex;flex-direction:column;padding:10px;gap:8px}
-.topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#aab5d1;padding:2px 4px}
-#status{color:#8de8c4;font-weight:bold}
-.gamebox{position:relative;flex:1;min-height:250px;background:#121b30;border:1px solid #303c5c;border-radius:16px;overflow:hidden}
-canvas{width:100%;height:100%;display:block}
-.hint{position:absolute;top:10px;left:10px;background:#0b1224cc;padding:8px 11px;border-radius:9px;font-size:11px;color:#dce5ff;pointer-events:none}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 2px 12px}
-.dpad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:42px 42px;gap:5px}
-.ctrl{border:1px solid #414e73;background:#202b47;color:white;border-radius:12px;font-size:20px;font-weight:bold;touch-action:none}
-.ctrl:active,.action:active{background:#6552d9}
+body{margin:0;background:#101522;color:#f5f6f8;font-family:Arial,sans-serif;overflow-x:hidden}
+header{height:68px;background:#171f30;border-bottom:1px solid #303b50;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.logo{font-weight:900;font-size:22px;letter-spacing:1px}.logo span{color:#9475ff}
+.stats{display:flex;gap:7px}
+.stat{background:#252f43;padding:8px 11px;border-radius:12px;font-size:11px;color:#aebbd0}
+.stat b{display:block;color:#83e3b7;font-size:14px;margin-top:4px}
+main{max-width:1050px;margin:auto;padding:12px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:3px 2px 10px;font-size:12px;color:#aab6ca}
+#storeStatus{color:#83e3b7;font-weight:bold}
+.game-frame{height:min(59vh,650px);min-height:390px;background:#e9e1ca;border:2px solid #34425a;border-radius:18px;overflow:hidden;position:relative}
+#game-container{width:100%;height:100%}
+#game-container canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+.toast{position:absolute;top:12px;left:12px;right:12px;margin:auto;width:max-content;max-width:90%;background:#172237ed;color:#fff;padding:10px 14px;border-radius:11px;font-size:12px;pointer-events:none;text-align:center;z-index:3}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 4px 5px}
+.dpad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:43px 43px;gap:5px}
+.ctrl{border:1px solid #465575;background:#26334c;color:white;border-radius:12px;font-size:19px;font-weight:bold;touch-action:none}
+.ctrl:active{background:#7059db}
 .up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
-.action{border:0;border-radius:14px;background:linear-gradient(120deg,#7957ed,#438bd8);color:white;font-weight:900;padding:17px 22px;font-size:13px;min-width:145px;min-height:58px;touch-action:manipulation}
-.bottom{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#94a2c1;padding:0 4px 4px}
-@media(min-width:800px){main{max-width:1100px;margin:auto;width:100%}.controls{padding-left:40px;padding-right:40px}.dpad{transform:scale(1.1)}}
+.action{background:linear-gradient(120deg,#8060ed,#478bd8);border:0;border-radius:14px;color:white;font-weight:900;font-size:14px;padding:19px 24px;min-width:150px;min-height:60px;touch-action:manipulation}
+.action:active{filter:brightness(1.2)}
+.help{display:flex;justify-content:space-between;gap:8px;color:#9ba9c0;font-size:11px;padding:7px 3px}
+.info{margin-top:12px;background:#192337;border:1px solid #303d55;border-radius:14px;padding:14px}
+.info h3{margin:0 0 9px;font-size:14px}
+.inventory{display:flex;gap:8px;flex-wrap:wrap}
+.item{background:#26334a;border-radius:8px;padding:8px 10px;color:#dce5f4;font-size:12px}
+.item b{color:#8de6bc}
+@media(min-width:700px){.controls{padding-left:45px;padding-right:45px}.game-frame{height:600px}}
 </style>
 </head>
 <body>
@@ -38,11 +46,16 @@ canvas{width:100%;height:100%;display:block}
  </div>
 </header>
 <main>
- <div class="topline"><span>SUPERMARKET SIMULATOR · DAY 1</span><span id="status">TOKO BUKA</span></div>
- <div class="gamebox">
-  <canvas id="game"></canvas>
-  <div class="hint" id="hint">Jelajahi toko dan dekati rak.</div>
+ <div class="topline">
+  <span>SUPERMARKET TYCOON · DAY 1</span>
+  <span id="storeStatus">● TOKO BUKA</span>
  </div>
+
+ <div class="game-frame">
+  <div id="game-container"></div>
+  <div class="toast" id="toast">Selamat datang! Dekati rak untuk mengisi produk.</div>
+ </div>
+
  <div class="controls">
   <div class="dpad">
    <button class="ctrl up" data-dir="up">▲</button>
@@ -50,230 +63,359 @@ canvas{width:100%;height:100%;display:block}
    <button class="ctrl down" data-dir="down">▼</button>
    <button class="ctrl right" data-dir="right">▶</button>
   </div>
-  <button class="action" id="act">INTERAKSI</button>
+  <button class="action" id="interact">INTERAKSI</button>
  </div>
- <div class="bottom"><span>Gerakkan karakter dengan tombol arah</span><span id="objective">Target: layani pelanggan</span></div>
+
+ <div class="help">
+  <span>Gerakkan karakter dan jelajahi toko.</span>
+  <span id="objective">Target: layani pelanggan</span>
+ </div>
+
+ <div class="info">
+  <h3>INVENTARIS TOKO</h3>
+  <div class="inventory">
+   <div class="item">📦 Kardus: <b id="cartons">3</b></div>
+   <div class="item">🥖 Roti: <b id="bread">8/10</b></div>
+   <div class="item">🥛 Susu: <b id="milk">8/10</b></div>
+   <div class="item">🥤 Minuman: <b id="drink">8/10</b></div>
+  </div>
+ </div>
 </main>
+
 <script>
-const canvas=document.getElementById("game");
-const ctx=canvas.getContext("2d");
-const moneyEl=document.getElementById("money");
-const servedEl=document.getElementById("served");
-const hint=document.getElementById("hint");
-const TILE_W=64,TILE_H=32;
-let W=0,H=0,scale=1,originX=0,originY=0;
-let money=500000,served=0,cartons=3;
-const player={x:2,y:6};
-const keys={};
-const shelves=[
- {x:4,y:3,name:"ROTI",stock:5,max:10,color:"#d99b59"},
- {x:6,y:3,name:"SUSU",stock:7,max:10,color:"#8bd8e9"},
- {x:8,y:3,name:"MINUMAN",stock:4,max:10,color:"#9b82ef"}
-];
-const cashier={x:9,y:6};
-let customers=[];
-let lastSpawn=0;
-let lastTime=0;
-let message="Jelajahi toko dan dekati rak.";
-let messageUntil=0;
+const W=900,H=650;
+const TILE_W=72,TILE_H=36;
+const ORIGIN={x:450,y:115};
 
-function resize(){
- const r=canvas.getBoundingClientRect();
- const d=Math.min(devicePixelRatio||1,2);
- canvas.width=Math.floor(r.width*d);
- canvas.height=Math.floor(r.height*d);
- ctx.setTransform(d,0,0,d,0,0);
- W=r.width;H=r.height;scale=Math.min(W/760,H/440,1.25);
- originX=W/2;originY=H*.24;
+let gameState={
+ money:500000,
+ served:0,
+ cartons:3,
+ shelves:[
+  {x:3,y:2,name:"ROTI",stock:8,max:10,color:0xe5a45e,emoji:"🥖"},
+  {x:5,y:2,name:"SUSU",stock:8,max:10,color:0x8bcde0,emoji:"🥛"},
+  {x:7,y:2,name:"MINUMAN",stock:8,max:10,color:0x9b87e9,emoji:"🥤"},
+  {x:3,y:5,name:"SNACK",stock:8,max:10,color:0xe7bd65,emoji:"🍪"},
+  {x:5,y:5,name:"BUAH",stock:8,max:10,color:0x83c982,emoji:"🍎"}
+ ]
+};
+const controls={up:false,down:false,left:false,right:false};
+let sceneRef;
+let toastTimer;
+function moneyText(n){return "Rp"+n.toLocaleString("id-ID")}
+function refreshUI(){
+ document.getElementById("money").textContent=moneyText(gameState.money);
+ document.getElementById("served").textContent=gameState.served;
+ document.getElementById("cartons").textContent=gameState.cartons;
+ document.getElementById("bread").textContent=gameState.shelves[0].stock+"/10";
+ document.getElementById("milk").textContent=gameState.shelves[1].stock+"/10";
+ document.getElementById("drink").textContent=gameState.shelves[2].stock+"/10";
 }
-new ResizeObserver(resize).observe(canvas);
-resize();
-
-function iso(x,y,z=0){
- return {x:originX+(x-y)*TILE_W*scale/2,
- y:originY+(x+y)*TILE_H*scale/2-z*scale};
+function toast(text){
+ const el=document.getElementById("toast");
+ el.textContent=text;
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.textContent="Jelajahi toko dan dekati objek untuk berinteraksi.",3000);
 }
-function polygon(points,fill,stroke){
- ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
- ctx.closePath();ctx.fillStyle=fill;ctx.fill();
- if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}
+function iso(x,y){
+ return {x:ORIGIN.x+(x-y)*TILE_W/2,y:ORIGIN.y+(x+y)*TILE_H/2};
 }
-function tile(x,y,color){
+function poly(g,points,color,line=0x000000,alpha=1){
+ g.fillStyle(color,alpha);
+ g.fillPoints(points.map(p=>new Phaser.Math.Vector2(p.x,p.y)),true);
+ if(line!==null){g.lineStyle(1.5,line,1);g.strokePoints(points.map(p=>new Phaser.Math.Vector2(p.x,p.y)),true)}
+}
+function diamond(g,x,y,color){
  const p=iso(x,y);
- const w=TILE_W*scale/2,h=TILE_H*scale/2;
- polygon([{x:p.x,y:p.y},{x:p.x+w,y:p.y+h},{x:p.x,y:p.y+2*h},{x:p.x-w,y:p.y+h}],color,"#34415a");
+ poly(g,[
+  {x:p.x,y:p.y},
+  {x:p.x+TILE_W/2,y:p.y+TILE_H/2},
+  {x:p.x,y:p.y+TILE_H},
+  {x:p.x-TILE_W/2,y:p.y+TILE_H/2}
+ ],color,0xc9c1ad);
 }
-function box(x,y,w,h,height,color,label){
+function drawBox(g,x,y,w,d,h,top,left,right){
  const p=iso(x,y);
- const sx=TILE_W*scale/2,sy=TILE_H*scale/2;
- const z=height*scale;
- // top
- polygon([{x:p.x,y:p.y-z},{x:p.x+sx*w,y:p.y+sy*w-z},{x:p.x+sx*(w-h),y:p.y+sy*(w+h)-z},{x:p.x-sx*h,y:p.y+sy*h-z}],color);
- // left face
- polygon([{x:p.x-sx*h,y:p.y+sy*h-z},{x:p.x+sx*(w-h),y:p.y+sy*(w+h)-z},{x:p.x+sx*(w-h),y:p.y+sy*(w+h)},{x:p.x-sx*h,y:p.y+sy*h}], "#273653");
- // right face
- polygon([{x:p.x+sx*w,y:p.y+sy*w-z},{x:p.x+sx*(w-h),y:p.y+sy*(w+h)-z},{x:p.x+sx*(w-h),y:p.y+sy*(w+h)},{x:p.x+sx*w,y:p.y+sy*w}], "#1c2942");
- if(label){
-  ctx.fillStyle="#fff";ctx.font=`bold ${Math.max(8,10*scale)}px Arial`;
-  ctx.textAlign="center";ctx.fillText(label,p.x+sx*(w-h)/2,p.y+sy*(w+h)/2-z+12*scale);
+ const a=TILE_W/2,b=TILE_H/2,z=h;
+ poly(g,[
+  {x:p.x,y:p.y-z},
+  {x:p.x+w*a,y:p.y+w*b-z},
+  {x:p.x+(w-d)*a,y:p.y+(w+d)*b-z},
+  {x:p.x-d*a,y:p.y+d*b-z}
+ ],top,null);
+ poly(g,[
+  {x:p.x-d*a,y:p.y+d*b-z},
+  {x:p.x+(w-d)*a,y:p.y+(w+d)*b-z},
+  {x:p.x+(w-d)*a,y:p.y+(w+d)*b},
+  {x:p.x-d*a,y:p.y+d*b}
+ ],left,null);
+ poly(g,[
+  {x:p.x+w*a,y:p.y+w*b-z},
+  {x:p.x+(w-d)*a,y:p.y+(w+d)*b-z},
+  {x:p.x+(w-d)*a,y:p.y+(w+d)*b},
+  {x:p.x+w*a,y:p.y+w*b}
+ ],right,null);
+}
+class Supermarket extends Phaser.Scene{
+ constructor(){super("market")}
+ create(){
+  sceneRef=this;
+  this.g=this.add.graphics();
+  this.player={x:1.7,y:7.1};
+  this.customers=[];
+  this.lastSpawn=0;
+  this.spawnDelay=7000;
+  this.keys=this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT");
+  this.labels=[];
+  gameState.shelves.forEach(s=>{
+   const p=iso(s.x+.35,s.y+.25);
+   const t=this.add.text(p.x,p.y+7,s.name,{
+    fontFamily:"Arial",fontSize:"12px",fontStyle:"bold",color:"#26334b",
+    backgroundColor:"#fff4d9",padding:{x:5,y:3}
+   }).setOrigin(.5);
+   this.labels.push(t);
+  });
+  this.add.text(450,34,"DVANA MART",{
+   fontFamily:"Arial",fontSize:"24px",fontStyle:"bold",color:"#fff"
+  }).setOrigin(.5);
+  this.add.text(450,62,"FRESH MARKET  •  OPEN DAILY",{
+   fontFamily:"Arial",fontSize:"11px",color:"#d9e8d8",letterSpacing:2
+  }).setOrigin(.5);
+  this.add.text(115,535,"GUDANG",{
+   fontFamily:"Arial",fontSize:"12px",fontStyle:"bold",color:"#ffffff",
+   backgroundColor:"#65765e",padding:{x:8,y:5}
+  }).setOrigin(.5);
+  this.add.text(755,500,"KASIR",{
+   fontFamily:"Arial",fontSize:"13px",fontStyle:"bold",color:"#ffffff",
+   backgroundColor:"#4c765c",padding:{x:8,y:5}
+  }).setOrigin(.5);
+  this.input.keyboard.on("keydown-E",()=>this.interact());
+  this.input.keyboard.on("keydown-ENTER",()=>this.interact());
+  refreshUI();
  }
-}
-function person(x,y,color,isPlayer=false){
- const p=iso(x,y);
- const s=scale;
- // shadow
- ctx.fillStyle="#080d1b88";ctx.beginPath();ctx.ellipse(p.x,p.y+2*s,12*s,6*s,0,0,Math.PI*2);ctx.fill();
- // legs
- ctx.fillStyle="#263653";ctx.fillRect(p.x-6*s,p.y-17*s,5*s,15*s);ctx.fillRect(p.x+1*s,p.y-17*s,5*s,15*s);
- // body
- ctx.fillStyle=color;ctx.fillRect(p.x-9*s,p.y-36*s,18*s,21*s);
- // head
- ctx.fillStyle="#e8b996";ctx.beginPath();ctx.arc(p.x,p.y-43*s,8*s,0,Math.PI*2);ctx.fill();
- if(isPlayer){ctx.fillStyle="#fff";ctx.font=`bold ${10*s}px Arial`;ctx.textAlign="center";ctx.fillText("YOU",p.x,p.y-57*s)}
-}
-function draw(){
- ctx.clearRect(0,0,W,H);
- // background
- const grad=ctx.createLinearGradient(0,0,0,H);
- grad.addColorStop(0,"#17233c");grad.addColorStop(1,"#10182b");
- ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
- // floor
- for(let sum=0;sum<20;sum++){
-  for(let x=0;x<10;x++){
-   let y=sum-x;if(y>=0&&y<9)tile(x,y,(x+y)%2?"#293853":"#25334d");
+ drawPerson(x,y,shirt,player=false,walk=0){
+  const g=this.g,p=iso(x,y);
+  g.fillStyle(0x000000,.18);g.fillEllipse(p.x,p.y+2,22,10);
+  // legs
+  g.fillStyle(0x34445b,1);
+  g.fillRoundedRect(p.x-7,p.y-23+Math.sin(walk)*2,6,17,2);
+  g.fillRoundedRect(p.x+1,p.y-23-Math.sin(walk)*2,6,17,2);
+  // body
+  g.fillStyle(shirt,1);g.fillRoundedRect(p.x-10,p.y-43,20,23,5);
+  // arms
+  g.fillStyle(0xe6b68e,1);
+  g.fillRoundedRect(p.x-14,p.y-39,5,15,3);
+  g.fillRoundedRect(p.x+9,p.y-39,5,15,3);
+  // head
+  g.fillStyle(0xf0c49d,1);g.fillCircle(p.x,p.y-51,9);
+  g.fillStyle(0x554035,1);g.fillEllipse(p.x,p.y-58,17,8);
+  if(player){
+   g.fillStyle(0x26334b,1);g.fillRoundedRect(p.x-14,p.y-78,28,13,5);
+   this.addLabelIfNeeded(p.x,p.y-77,"KAMU");
   }
  }
- // walls
- for(let x=0;x<10;x++){
-  box(x,0,1,0.18,45,"#566782");
-  box(x,8.8,1,.18,45,"#465775");
- }
- for(let y=1;y<9;y++){
-  box(0,y,.18,1,45,"#465775");
-  box(9.8,y,.18,1,45,"#465775");
- }
- // shelves and checkout
- shelves.forEach(s=>{
-  box(s.x,s.y,.85,.5,55,"#455d7c",s.name);
-  const p=iso(s.x+.4,s.y+.25);
-  ctx.fillStyle=s.color;
-  for(let i=0;i<s.stock;i++){
-   const col=i%5,row=Math.floor(i/5);
-   ctx.fillRect(p.x-17*scale+col*7*scale,p.y-48*scale+row*9*scale,5*scale,7*scale);
+ addLabelIfNeeded(x,y,text){
+  // player label is drawn using a small dynamic text object
+  if(!this.playerLabel){
+   this.playerLabel=this.add.text(x,y,text,{fontSize:"10px",fontStyle:"bold",color:"#ffffff",stroke:"#26334b",strokeThickness:3}).setOrigin(.5);
   }
-  ctx.fillStyle="#dce7ff";ctx.font=`${9*scale}px Arial`;ctx.textAlign="center";
-  ctx.fillText(s.stock+"/10",p.x,p.y+13*scale);
- });
- box(cashier.x,cashier.y,.9,.55,32,"#536e91","KASIR");
- // draw moving people sorted by depth
- const actors=[...customers.map(c=>({...c,type:"customer"})),{...player,type:"player"}].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
- actors.forEach(a=>person(a.x,a.y,a.type==="player"?"#8e70ff":"#e39b69",a.type==="player"));
- // target marker
- const near=nearestTarget();
- if(near){
-  const p=iso(near.x,near.y);
-  ctx.strokeStyle="#8cebd0";ctx.lineWidth=2;
-  ctx.beginPath();ctx.arc(p.x,p.y,20*scale,0,Math.PI*2);ctx.stroke();
+  this.playerLabel.setPosition(x,y);
  }
-}
-function nearestTarget(){
- let best=null,dist=99;
- for(const s of shelves){
-  const d=Math.hypot(player.x-(s.x+.4),player.y-(s.y+.25));
-  if(d<dist){dist=d;best={...s,type:"shelf",x:s.x+.4,y:s.y+.25,d}}
- }
- const cd=Math.hypot(player.x-(cashier.x+.3),player.y-(cashier.y+.3));
- if(cd<dist){best={type:"cashier",x:cashier.x+.3,y:cashier.y+.3,d:cd};dist=cd}
- return dist<1.5?best:null;
-}
-function move(dx,dy){
- let nx=player.x+dx*.075,ny=player.y+dy*.075;
- nx=Math.max(.7,Math.min(9.1,nx));ny=Math.max(.7,Math.min(8.1,ny));
- // simple shelf collision
- let blocked=shelves.some(s=>nx>s.x-.1&&nx<s.x+1&&ny>s.y-.1&&ny<s.y+.8);
- if(!blocked){player.x=nx;player.y=ny}
-}
-function interact(){
- const target=nearestTarget();
- if(!target){say("Dekati rak atau kasir untuk berinteraksi.");return}
- if(target.type==="shelf"){
-  const s=shelves.find(a=>a.name===target.name);
-  if(s.stock>=s.max){say("Stok rak ini masih penuh.");return}
-  if(cartons<=0){say("Kardus kosong! Isi ulang stok dulu.");return}
-  const amount=Math.min(5,s.max-s.stock);
-  s.stock+=amount;cartons--;
-  say("Berhasil mengisi "+s.name+" +"+amount+" produk!");
-  return;
- }
- const customer=customers.find(c=>c.state==="waiting");
- if(!customer){say("Belum ada pelanggan yang siap dilayani.");return}
- customers=customers.filter(c=>c!==customer);
- money+=25000;served++;
- moneyEl.textContent="Rp"+money.toLocaleString("id-ID");
- servedEl.textContent=served;
- say("Transaksi berhasil! +Rp25.000");
-}
-function say(t){
- message=t;messageUntil=performance.now()+2600;hint.textContent=t;
-}
-function update(dt,time){
- // customer spawning
- if(time-lastSpawn>8500&&customers.length<4){
-  customers.push({x:1.1,y:1.2,state:"toShelf",target:Math.floor(Math.random()*shelves.length),wait:0});
-  lastSpawn=time;
- }
- customers.forEach(c=>{
-  let dest;
-  if(c.state==="toShelf"){
-   const s=shelves[c.target];dest={x:s.x+.5,y:s.y+1};
-   if(Math.hypot(c.x-dest.x,c.y-dest.y)<.16)c.state="toCashier";
-  }else if(c.state==="toCashier"){
-   dest={x:cashier.x+.3,y:cashier.y+1};
-   if(Math.hypot(c.x-dest.x,c.y-dest.y)<.2)c.state="waiting";
+ drawShelf(s){
+  const g=this.g;
+  drawBox(g,s.x,s.y,.9,.55,57,0xf2e6ca,0xc6ae8b,0xa78c68);
+  const p=iso(s.x+.35,s.y+.28);
+  // shelf boards
+  for(let row=0;row<3;row++){
+   const yy=p.y-43+row*13;
+   g.fillStyle(0x765b3f,1);g.fillRect(p.x-23,yy,45,4);
+   for(let i=0;i<4;i++){
+    g.fillStyle([s.color,0xf1d69b,0x8ebd91,0xd88b78][i%4],1);
+    g.fillRoundedRect(p.x-19+i*11,yy-9,8,9,2);
+   }
   }
-  if(dest){
-   const dx=dest.x-c.x,dy=dest.y-c.y,d=Math.hypot(dx,dy)||1;
-   c.x+=dx/d*dt*.00035;c.y+=dy/d*dt*.00035;
-  }
- });
- // movement
- let dx=0,dy=0;
- if(keys.up||keys.ArrowUp) {dx-=1;dy-=1}
- if(keys.down||keys.ArrowDown){dx+=1;dy+=1}
- if(keys.left||keys.ArrowLeft){dx-=1;dy+=1}
- if(keys.right||keys.ArrowRight){dx+=1;dy-=1}
- if(dx||dy){const d=Math.hypot(dx,dy);move(dx/d,dy/d)}
- const t=nearestTarget();
- if(time>messageUntil){
-  if(t?.type==="shelf")hint.textContent="Dekati rak "+t.name+" · tekan INTERAKSI untuk isi stok";
-  else if(t?.type==="cashier")hint.textContent="Dekati kasir · tekan INTERAKSI untuk melayani";
-  else hint.textContent="Jelajahi toko dan dekati rak atau kasir.";
+  g.fillStyle(0xffffff,1);g.fillRoundedRect(p.x-23,p.y+10,46,13,3);
+  g.fillStyle(0x30435a,1);g.fillRect(p.x-18,p.y+14,36,2);
  }
- document.getElementById("objective").textContent=
-  customers.some(c=>c.state==="waiting")?"Pelanggan menunggu di kasir!":"Target: layani pelanggan";
+ drawCashier(){
+  const g=this.g;
+  drawBox(g,8,6,1,.65,35,0x7eb18a,0x56866c,0x3e7157);
+  const p=iso(8.35,6.25);
+  g.fillStyle(0x25364a,1);g.fillRoundedRect(p.x-12,p.y-35,24,13,3);
+  g.fillStyle(0x9de3bd,1);g.fillRoundedRect(p.x-8,p.y-32,16,7,2);
+  g.fillStyle(0xffffff,1);g.fillCircle(p.x+20,p.y-22,4);
+ }
+ drawWorld(time){
+  const g=this.g;g.clear();
+  // Background
+  g.fillStyle(0xdde4d1,1);g.fillRect(0,0,W,H);
+  g.fillStyle(0xf0e9d6,1);g.fillRect(0,80,W,H-80);
+  // Floor tiles
+  for(let sum=0;sum<19;sum++){
+   for(let x=0;x<10;x++){
+    const y=sum-x;
+    if(y>=0&&y<9)diamond(g,x,y,(x+y)%2?0xe9dfc8:0xf2e9d7);
+   }
+  }
+  // outer walls
+  drawBox(g,0,0,10,.18,62,0xf8f0dd,0xb5c6b2,0x92aa97);
+  drawBox(g,0,0,.18,9,62,0xf8f0dd,0xb5c6b2,0x92aa97);
+  // windows
+  for(let i=1;i<9;i+=2){
+   const p=iso(i,0);
+   g.fillStyle(0x9dd6d8,1);g.fillRect(p.x-16,p.y-48,25,23);
+   g.lineStyle(2,0xffffff,1);g.strokeRect(p.x-16,p.y-48,25,23);
+  }
+  // decorative entrance mat
+  const entrance=iso(8.7,8);
+  g.fillStyle(0x92b89a,1);g.fillRoundedRect(entrance.x-36,entrance.y-15,65,19,5);
+  // shelves
+  gameState.shelves.forEach(s=>this.drawShelf(s));
+  // stockroom
+  drawBox(g,.5,6.7,.8,.7,43,0xc59c69,0x9c7449,0x805c3c);
+  const warehouse=iso(.8,7);
+  g.fillStyle(0xf8e8bd,1);g.fillRect(warehouse.x-18,warehouse.y-49,35,20);
+  g.fillStyle(0x735b3d,1);g.fillRect(warehouse.x-14,warehouse.y-44,27,4);
+  // checkout
+  this.drawCashier();
+  // customer path markers
+  g.lineStyle(2,0x9bc4a1,.5);
+  const a=iso(1,1),b=iso(8,6);
+  g.lineBetween(a.x,a.y,b.x,b.y);
+  // people sorted by depth
+  const actors=[
+   ...this.customers.map(c=>({...c,kind:"customer"})),
+   {...this.player,kind:"player"}
+  ].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+  actors.forEach((a,i)=>{
+   let walk=Math.sin(time/140+i)*.7;
+   this.drawPerson(a.x,a.y,a.kind==="player"?0x4d8bd7:a.color,a.kind==="player",walk);
+  });
+  // stock level indicators
+  gameState.shelves.forEach(s=>{
+   const p=iso(s.x+.35,s.y+.28);
+   g.fillStyle(0xffffff,1);g.fillRoundedRect(p.x-22,p.y+28,44,5,2);
+   g.fillStyle(0x78b98b,1);g.fillRoundedRect(p.x-22,p.y+28,44*s.stock/s.max,5,2);
+  });
+ }
+ spawnCustomer(){
+  if(this.customers.length>=5)return;
+  const shelfIndex=Phaser.Math.Between(0,gameState.shelves.length-1);
+  this.customers.push({
+   x:1.2,y:1.1,
+   target:shelfIndex,
+   state:"browse",
+   wait:0,
+   color:[0xe58c68,0x668fc6,0x9a78b9,0xd2a34d][Phaser.Math.Between(0,3)]
+  });
+ }
+ update(time,delta){
+  const speed=.0032*delta;
+  let dx=0,dy=0;
+  const k=this.keys;
+  if(controls.up||k.W.isDown||k.UP.isDown){dx-=1;dy-=1}
+  if(controls.down||k.S.isDown||k.DOWN.isDown){dx+=1;dy+=1}
+  if(controls.left||k.A.isDown||k.LEFT.isDown){dx-=1;dy+=1}
+  if(controls.right||k.D.isDown||k.RIGHT.isDown){dx+=1;dy-=1}
+  if(dx||dy){
+   const len=Math.hypot(dx,dy);
+   const nx=Phaser.Math.Clamp(this.player.x+dx/len*speed,.45,9.35);
+   const ny=Phaser.Math.Clamp(this.player.y+dy/len*speed,.45,8.45);
+   this.player.x=nx;this.player.y=ny;
+  }
+  if(time-this.lastSpawn>this.spawnDelay){
+   this.spawnCustomer();this.lastSpawn=time;
+  }
+  this.customers.forEach(c=>{
+   let dest=null;
+   if(c.state==="browse"){
+    const s=gameState.shelves[c.target];
+    dest={x:s.x+.5,y:s.y+1.05};
+    if(Phaser.Math.Distance.Between(c.x,c.y,dest.x,dest.y)<.18){
+     c.state="checkout";
+    }
+   }else if(c.state==="checkout"){
+    dest={x:7.5,y:6.6};
+    if(Phaser.Math.Distance.Between(c.x,c.y,dest.x,dest.y)<.22){
+     c.state="waiting";c.wait=0;
+    }
+   }else if(c.state==="waiting"){
+    c.wait+=delta;
+   }
+   if(dest){
+    const vx=dest.x-c.x,vy=dest.y-c.y,len=Math.hypot(vx,vy)||1;
+    const step=Math.min(.0018*delta,len);
+    c.x+=vx/len*step;c.y+=vy/len*step;
+   }
+  });
+  this.customers=this.customers.filter(c=>!(c.state==="waiting"&&c.wait>90000));
+  this.drawWorld(time);
+  const target=this.nearestTarget();
+  if(target){
+   document.getElementById("objective").textContent=target.type==="shelf"?"Isi stok "+target.name:target.type==="cashier"?"Layani pelanggan":"Beli kardus stok";
+  }else{
+   document.getElementById("objective").textContent=this.customers.some(c=>c.state==="waiting")?"Pelanggan menunggu!":"Jelajahi supermarket";
+  }
+ }
+ nearestTarget(){
+  let best=null,dist=999;
+  for(const s of gameState.shelves){
+   const d=Phaser.Math.Distance.Between(this.player.x,this.player.y,s.x+.4,s.y+.6);
+   if(d<dist){dist=d;best={type:"shelf",data:s,d}}
+  }
+  const cd=Phaser.Math.Distance.Between(this.player.x,this.player.y,8.3,6.8);
+  if(cd<dist){dist=cd;best={type:"cashier",d:cd}}
+  const wd=Phaser.Math.Distance.Between(this.player.x,this.player.y,.9,7.1);
+  if(wd<dist){dist=wd;best={type:"warehouse",d:wd}}
+  return dist<1.35?best:null;
+ }
+ interact(){
+  const t=this.nearestTarget();
+  if(!t){toast("Dekati rak, gudang, atau kasir terlebih dahulu.");return}
+  if(t.type==="shelf"){
+   const s=t.data;
+   if(s.stock>=s.max){toast("Rak "+s.name+" masih penuh!");return}
+   if(gameState.cartons<=0){toast("Kardus habis! Pergi ke gudang untuk membeli stok.");return}
+   const amount=Math.min(5,s.max-s.stock);
+   s.stock+=amount;gameState.cartons--;
+   refreshUI();toast("Rak "+s.name+" berhasil diisi +"+amount+" produk!");
+  }else if(t.type==="warehouse"){
+   if(gameState.money<20000){toast("Uang tidak cukup untuk membeli kardus.");return}
+   gameState.money-=20000;gameState.cartons+=2;
+   refreshUI();toast("Kamu membeli 2 kardus stok. -Rp20.000");
+  }else if(t.type==="cashier"){
+   const index=this.customers.findIndex(c=>c.state==="waiting");
+   if(index<0){toast("Belum ada pelanggan yang mengantre.");return}
+   this.customers.splice(index,1);
+   gameState.money+=25000;gameState.served++;
+   refreshUI();toast("Transaksi berhasil! +Rp25.000");
+  }
+ }
 }
-function loop(time){
- const dt=Math.min(40,time-(lastTime||time));lastTime=time;
- update(dt,time);draw();requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-
-document.getElementById("act").addEventListener("click",interact);
-document.addEventListener("keydown",e=>{
- if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
- keys[e.key]=true;
- if(e.key==="e"||e.key==="Enter")interact();
+const config={
+ type:Phaser.AUTO,
+ parent:"game-container",
+ width:W,height:H,
+ backgroundColor:"#e9e1ca",
+ scene:[Supermarket],
+ scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},
+ render:{antialias:true,pixelArt:false},
+ fps:{target:60}
+};
+const game=new Phaser.Game(config);
+document.getElementById("interact").addEventListener("click",()=>{
+ if(sceneRef)sceneRef.interact();
 });
-document.addEventListener("keyup",e=>keys[e.key]=false);
 document.querySelectorAll("[data-dir]").forEach(btn=>{
  const dir=btn.dataset.dir;
- const down=e=>{e.preventDefault();keys[dir]=true};
- const up=e=>{e.preventDefault();keys[dir]=false};
+ const down=e=>{e.preventDefault();controls[dir]=true};
+ const up=e=>{e.preventDefault();controls[dir]=false};
  btn.addEventListener("pointerdown",down);
  btn.addEventListener("pointerup",up);
  btn.addEventListener("pointerleave",up);
  btn.addEventListener("pointercancel",up);
 });
+document.addEventListener("contextmenu",e=>e.preventDefault());
 </script>
 </body>
 </html>
